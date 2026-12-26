@@ -1,4 +1,5 @@
 #!/bin/sh
+set -e
 
 export FOOYIN_DIR=$PWD
 BUILD_CCACHE="${BUILD_CCACHE:-ON}"

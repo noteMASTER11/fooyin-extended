@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 
 BUILD_CCACHE="${BUILD_CCACHE:-ON}"
 BUILD_PCH="${BUILD_PCH:-ON}"
