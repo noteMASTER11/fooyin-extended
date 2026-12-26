@@ -262,7 +262,7 @@ ArtworkSourcesPage::ArtworkSourcesPage(ArtworkFinder* finder, SettingsManager* s
 {
     setId(Constants::Page::ArtworkSources);
     setName(tr("Sources"));
-    setCategory({tr("Interface"), tr("Artwork")});
+    setCategory({tr("Display"), tr("Artwork")});
     setWidgetCreator([finder, settings] { return new ArtworkSourcesPageWidget(finder, settings); });
 }
 } // namespace Fooyin

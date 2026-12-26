@@ -406,7 +406,7 @@ GuiTrackDisplayPage::GuiTrackDisplayPage(SettingsManager* settings, QObject* par
 {
     setId(Constants::Page::InterfaceTrackDisplay);
     setName(tr("Track Display"));
-    setCategory({tr("Interface")});
+    setCategory({tr("Display")});
     setWidgetCreator([settings] { return new GuiTrackDisplayPageWidget(settings); });
 }
 } // namespace Fooyin

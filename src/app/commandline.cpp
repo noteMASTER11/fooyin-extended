@@ -318,7 +318,7 @@ CommandLine::ParseResult CommandLine::parse()
                 return ParseResult::ExitSuccess;
             }
             case 'v': {
-                m_message = u"%1 %2"_s.arg(u"fooyin"_s, QLatin1String(VERSION));
+                m_message = u"%1 %2"_s.arg(u"fooyin Extended"_s, QLatin1String(VERSION));
                 return ParseResult::ExitSuccess;
             }
             case 'x':

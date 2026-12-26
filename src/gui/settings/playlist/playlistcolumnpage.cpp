@@ -137,7 +137,7 @@ PlaylistColumnPage::PlaylistColumnPage(PlaylistColumnRegistry* columnRegistry, S
 {
     setId(Constants::Page::PlaylistColumns);
     setName(tr("Columns"));
-    setCategory({tr("Playlist"), tr("Columns")});
+    setCategory({tr("Playlist")});
     setWidgetCreator([columnRegistry] { return new PlaylistColumnPageWidget(columnRegistry); });
 }
 } // namespace Fooyin

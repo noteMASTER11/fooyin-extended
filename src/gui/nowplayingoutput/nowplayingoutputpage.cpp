@@ -359,7 +359,7 @@ NowPlayingOutputPage::NowPlayingOutputPage(Application* core, QObject* parent)
 {
     setId(Constants::Page::NowPlaying);
     setName(tr("Now Playing"));
-    setCategory({tr("Playback"), tr("Now Playing")});
+    setCategory({tr("Playback")});
     setWidgetCreator([core] { return new NowPlayingOutputPageWidget(core); });
 }
 } // namespace Fooyin

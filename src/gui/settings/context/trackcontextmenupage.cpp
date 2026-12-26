@@ -34,7 +34,7 @@ TrackContextMenuPage::TrackContextMenuPage(TrackSelectionController* trackSelect
 {
     setId(Constants::Page::InterfaceContextMenuTrack);
     setName(tr("Track"));
-    setCategory({tr("Interface"), tr("Context Menu")});
+    setCategory({tr("Display"), tr("Context Menu")});
     setSelector(SettingsPageSelector::List);
     setWidgetCreator([trackSelection, settings] {
         return new ConfigurableContextMenuWidget(

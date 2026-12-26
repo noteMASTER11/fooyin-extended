@@ -2,12 +2,12 @@
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
     <mime-type type="application/x-fooyin-plugin">
         <comment>fooyin Plugin</comment>
-        <icon name="org.fooyin.fooyin"/>
+        <icon name="io.github.notemaster11.fooyin_extended"/>
         <glob pattern="*.fyplugin"/>
     </mime-type>
     <mime-type type="application/x-fooyin-layout">
         <comment>fooyin Layout</comment>
-        <icon name="org.fooyin.fooyin"/>
+        <icon name="io.github.notemaster11.fooyin_extended"/>
         <glob pattern="*.fyl"/>
     </mime-type>
 </mime-info>

@@ -79,6 +79,13 @@ jobs:
           path: build-appimage/output/*.AppImage
           if-no-files-found: error
 
+      - name: Upload self-extracting Linux build
+        uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: build-appimage/output/*.run
+          if-no-files-found: error
+
       - name: Upload AppImage update metadata
         uses: actions/upload-artifact@v7
         with:

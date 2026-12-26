@@ -158,7 +158,7 @@ LibrarySortingPage::LibrarySortingPage(SortingRegistry* sortingRegistry, Setting
 {
     setId(Constants::Page::LibrarySorting);
     setName(tr("Sorting"));
-    setCategory({tr("Library"), tr("Sorting")});
+    setCategory({tr("Media Library")});
     setWidgetCreator([sortingRegistry, settings] { return new LibrarySortingPageWidget(sortingRegistry, settings); });
 }
 } // namespace Fooyin

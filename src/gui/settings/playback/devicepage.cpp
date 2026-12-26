@@ -304,7 +304,7 @@ DevicePage::DevicePage(OutputProfileManager* profileManager, DspPresetRegistry* 
 {
     setId(Id{Constants::Page::OutputDevices});
     setName(tr("Devices"));
-    setCategory({tr("Playback"), tr("Output"), tr("Devices")});
+    setCategory({tr("Playback")});
     setWidgetCreator([profileManager, presetRegistry] { return new DevicePageWidget(profileManager, presetRegistry); });
 }
 } // namespace Fooyin

@@ -494,7 +494,7 @@ GuiGeneralPage::GuiGeneralPage(LayoutProvider* layoutProvider, EditableLayout* e
 {
     setId(Constants::Page::InterfaceGeneral);
     setName(tr("General"));
-    setCategory({tr("Interface")});
+    setCategory({tr("Display")});
     setWidgetCreator([layoutProvider, editableLayout, themeRegistry, presetRegistry, settings] {
         return new GuiGeneralPageWidget(layoutProvider, editableLayout, themeRegistry, presetRegistry, settings);
     });

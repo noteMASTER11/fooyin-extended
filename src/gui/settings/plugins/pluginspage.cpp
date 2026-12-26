@@ -392,7 +392,7 @@ PluginPage::PluginPage(PluginManager* pluginManager, PluginSettingsRegistry* plu
 {
     setId(Constants::Page::Plugins);
     setName(tr("General"));
-    setCategory({tr("Plugins")});
+    setCategory({tr("Components")});
     setWidgetCreator([this, pluginManager, pluginSettingsRegistry, settings] {
         auto* widget = new PluginPageWidget(pluginManager, pluginSettingsRegistry, settings, m_model);
         QObject::connect(widget, &PluginPageWidget::pluginInstallRequested, this,

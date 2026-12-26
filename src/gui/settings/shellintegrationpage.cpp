@@ -223,8 +223,8 @@ ShellIntegrationPage::ShellIntegrationPage(SettingsManager* settings, QObject* p
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::ShellIntegration);
-    setName(tr("General"));
-    setCategory({tr("Integrations"), tr("System")});
+    setName(tr("System"));
+    setCategory({tr("Integrations")});
     setRelativePosition(SettingsPageRelativePosition::After, Constants::Page::Plugins);
     setWidgetCreator([settings] { return new ShellIntegrationPageWidget(settings); });
 }

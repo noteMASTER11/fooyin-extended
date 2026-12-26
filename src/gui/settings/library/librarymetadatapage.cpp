@@ -173,8 +173,8 @@ LibraryMetadataPage::LibraryMetadataPage(MusicLibrary* library, SettingsManager*
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::LibraryMetadata);
-    setName(tr("General"));
-    setCategory({tr("Library"), tr("Metadata")});
+    setName(tr("Metadata"));
+    setCategory({tr("Media Library")});
     setWidgetCreator([library, settings] { return new LibraryMetadataPageWidget(library, settings); });
 }
 } // namespace Fooyin

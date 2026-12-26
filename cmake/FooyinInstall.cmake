@@ -49,17 +49,17 @@ elseif(UNIX)
     )
 
     install(
-        FILES "${CMAKE_BINARY_DIR}/dist/linux/org.fooyin.fooyin.desktop"
+        FILES "${CMAKE_BINARY_DIR}/dist/linux/io.github.notemaster11.fooyin_extended.desktop"
         DESTINATION ${XDG_APPS_INSTALL_DIR}
         COMPONENT fooyin
     )
     install(
-        FILES "${CMAKE_CURRENT_SOURCE_DIR}/dist/linux/org.fooyin.fooyin.xml"
+        FILES "${CMAKE_CURRENT_SOURCE_DIR}/dist/linux/io.github.notemaster11.fooyin_extended.xml"
         DESTINATION ${DATAROOTDIR}/mime/packages
         COMPONENT fooyin
     )
     install(
-        FILES "${CMAKE_CURRENT_SOURCE_DIR}/dist/linux/org.fooyin.fooyin.metainfo.xml"
+        FILES "${CMAKE_CURRENT_SOURCE_DIR}/dist/linux/io.github.notemaster11.fooyin_extended.metainfo.xml"
         DESTINATION ${APPDATA_INSTALL_DIR}
         COMPONENT fooyin
     )
@@ -79,7 +79,7 @@ elseif(UNIX)
         install(
             FILES ${ICON_SRC_PATH}/${SIZE}-fooyin.png
             DESTINATION ${ICON_INSTALL_DIR}/hicolor/${SIZE}x${SIZE}/apps
-            RENAME org.fooyin.fooyin.png
+            RENAME io.github.notemaster11.fooyin_extended.png
             COMPONENT fooyin
         )
     endforeach(SIZE)
@@ -87,7 +87,7 @@ elseif(UNIX)
     install(
         FILES ${ICON_SRC_PATH}/sc-fooyin.svg
         DESTINATION ${ICON_INSTALL_DIR}/hicolor/scalable/apps
-        RENAME org.fooyin.fooyin.svg
+        RENAME io.github.notemaster11.fooyin_extended.svg
         COMPONENT fooyin
     )
 

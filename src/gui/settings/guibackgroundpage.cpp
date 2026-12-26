@@ -96,7 +96,7 @@ GuiBackgroundPage::GuiBackgroundPage(SettingsManager* settings, QObject* parent)
 {
     setId(Constants::Page::InterfaceBackground);
     setName(tr("Background"));
-    setCategory({tr("Interface")});
+    setCategory({tr("Display")});
     setWidgetCreator([settings] { return new GuiBackgroundPageWidget(settings); });
 }
 } // namespace Fooyin

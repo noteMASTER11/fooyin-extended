@@ -269,8 +269,8 @@ DecoderPage::DecoderPage(AudioLoader* audioLoader, PluginManager* pluginManager,
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::Decoding);
-    setName(tr("General"));
-    setCategory({tr("Playback"), tr("Decoding")});
+    setName(tr("Decoding"));
+    setCategory({tr("Playback")});
     setWidgetCreator([audioLoader, pluginManager, pluginSettingsRegistry, settings] {
         return new DecoderPageWidget(audioLoader, pluginManager, pluginSettingsRegistry, settings);
     });

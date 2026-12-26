@@ -170,7 +170,7 @@ LibraryFilterPage::LibraryFilterPage(LibraryFilterRegistry* registry, SettingsMa
 {
     setId(Constants::Page::Filters);
     setName(tr("Filters"));
-    setCategory({tr("Library"), tr("Filters")});
+    setCategory({tr("Media Library")});
     setWidgetCreator([registry] { return new LibraryFilterPageWidget(registry); });
 }
 } // namespace Fooyin::Filters

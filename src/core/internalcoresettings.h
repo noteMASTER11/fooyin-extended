@@ -98,7 +98,7 @@ constexpr auto DefaultLibraryScanPendingFiles = 16;
 constexpr auto MaxLibraryScanReaders          = 64;
 constexpr auto MaxLibraryScanPendingFiles     = 4096;
 
-constexpr auto DefaultRemoteReadAheadKb   = 2048;
+constexpr auto DefaultRemoteReadAheadKb   = 512;
 constexpr auto DefaultRemotePrebufferMs   = 0;
 constexpr auto DefaultRemoteOpenTimeoutMs = 8000;
 

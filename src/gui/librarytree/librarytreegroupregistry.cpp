@@ -46,6 +46,20 @@ void LibraryTreeGroupRegistry::loadDefaults()
                     .sortScript = {}});
     addDefaultItem(
         {.id = 2, .name = tr("Folder Structure"), .script = u"$replace(%relativepath%,/,||)"_s, .sortScript = {}});
+    const auto track = u"||[%disc%.][$num(%track%,2). ][%trackartist% - ]%title%"_s;
+    addDefaultItem(
+        {.id = 3, .name = tr("By album"), .script = u"%album%[ (%albumartist%)]"_s + track, .sortScript = {}});
+    addDefaultItem({.id = 4, .name = tr("By artist"), .script = u"%<artist>%||%album%"_s + track, .sortScript = {}});
+    addDefaultItem({.id         = 5,
+                    .name       = tr("By genre"),
+                    .script     = u"%<genre>%||[%albumartist% - ]%album%"_s + track,
+                    .sortScript = {}});
+    addDefaultItem(
+        {.id = 6, .name = tr("By year"), .script = u"%year%||[%albumartist% - ]%album%"_s + track, .sortScript = {}});
+    addDefaultItem({.id         = 7,
+                    .name       = tr("By artist / album"),
+                    .script     = u"[%albumartist% - ][(%date%) ]%album%"_s + track,
+                    .sortScript = {}});
 }
 } // namespace Fooyin
 

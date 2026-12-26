@@ -214,8 +214,8 @@ SearchActionsPage::SearchActionsPage(SearchActionRegistry* registry, SettingsMan
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::LibrarySearchActions);
-    setName(tr("Search for Same"));
-    setCategory({tr("Library"), tr("Searching")});
+    setName(tr("Search Actions"));
+    setCategory({tr("Media Library")});
     setRelativePosition(SettingsPageRelativePosition::After, Constants::Page::LibrarySearching);
     setWidgetCreator([registry, settings] { return new SearchActionsPageWidget(registry, settings); });
 }

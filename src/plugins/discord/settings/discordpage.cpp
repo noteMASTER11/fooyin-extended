@@ -233,8 +233,8 @@ DiscordPage::DiscordPage(SettingsManager* settings, QObject* parent)
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId("Fooyin.Page.Integrations.Discord");
-    setName(tr("General"));
-    setCategory({tr("Integrations"), tr("Discord")});
+    setName(tr("Discord"));
+    setCategory({tr("Integrations")});
     setWidgetCreator([settings] { return new DiscordPageWidget(settings); });
 }
 } // namespace Fooyin::Discord

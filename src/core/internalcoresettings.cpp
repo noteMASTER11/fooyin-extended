@@ -127,15 +127,15 @@ CoreSettings::CoreSettings(SettingsManager* settingsManager, DbConnectionPoolPtr
     m_settings->createSetting<AutoRefresh>(false, u"Library/AutoRefresh"_s);
     m_settings->createSetting<LibrarySortScript>(
         u"%albumartist% - %year% - %album% - $num(%disc%,5) - $num(%track%,5) - %title%"_s, u"Library/SortScript"_s);
-    m_settings->createSetting<Settings::Core::AudioOutput>(QString{}, u"Engine/AudioOutput"_s);
+    m_settings->createSetting<Settings::Core::AudioOutput>(u"PipeWire|default"_s, u"Engine/AudioOutput"_s);
     m_settings->createSetting<OutputVolume>(1.0, u"Engine/OutputVolume"_s);
     m_settings->createSetting<VolumeControlEnabled>(true, u"Engine/VolumeControlEnabled"_s);
     m_settings->createSetting<OutputBitDepth>(static_cast<int>(SampleFormat::Unknown), u"Engine/OutputBitDepth"_s);
     m_settings->createSetting<OutputDither>(false, u"Engine/OutputDither"_s);
     m_settings->createSetting<RewindPreviousTrack>(false, u"Playlist/RewindPreviousTrack"_s);
     m_settings->createSetting<GaplessPlayback>(true, u"Engine/GaplessPlayback"_s);
-    m_settings->createSetting<Language>(QString{}, u"Language"_s);
-    m_settings->createSetting<BufferLength>(4000, u"Engine/BufferLength"_s);
+    m_settings->createSetting<Language>(u"en_GB"_s, u"Language"_s);
+    m_settings->createSetting<BufferLength>(1000, u"Engine/BufferLength"_s);
     m_settings->createSetting<OpenFilesPlaylist>(u"Default"_s, u"Playlist/OpenFilesPlaylist"_s);
     m_settings->createSetting<Internal::OpenFilesStartPlayback>(true, u"Playlist/OpenFilesStartPlayback"_s);
     m_settings->createSetting<OpenFilesSendTo>(true, u"Playlist/OpenFilesSendToPlaylist"_s);
@@ -158,9 +158,9 @@ CoreSettings::CoreSettings(SettingsManager* settingsManager, DbConnectionPoolPtr
     m_settings->createSetting<RGPreAmp>(0.0F, u"Engine/ReplayGainPreAmp"_s);
     m_settings->createSetting<NonRGPreAmp>(0.0F, u"Engine/NonReplayGainPreAmp"_s);
     m_settings->createSetting<UseVariousForCompilations>(false, u"Library/UseVariousArtistsForCompilations"_s);
-    m_settings->createSetting<ShuffleAlbumsGroupScript>(u"%albumartist% - %date% - %album%"_s,
+    m_settings->createSetting<ShuffleAlbumsGroupScript>(u"%albumartist% | %date% | %album%"_s,
                                                         u"Playback/ShuffleAlbumsGroupScript"_s);
-    m_settings->createSetting<ShuffleAlbumsSortScript>(u"%disc% - %track% - %title%"_s,
+    m_settings->createSetting<ShuffleAlbumsSortScript>(u"$num(%disc%,2) | $num(%track%,2) | %title%"_s,
                                                        u"Playback/ShuffleAlbumsSortScript"_s);
     m_settings->createTempSetting<ActiveTrack>(QVariant{});
     m_settings->createTempSetting<ActiveTrackId>(-2);

@@ -396,8 +396,8 @@ LibraryRatingsPage::LibraryRatingsPage(SettingsManager* settings, QObject* paren
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::LibraryRatings);
-    setName(tr("Ratings && Playcounts"));
-    setCategory({tr("Library"), tr("Metadata")});
+    setName(tr("Ratings"));
+    setCategory({tr("Media Library")});
     setWidgetCreator([settings] { return new LibraryRatingsPageWidget(settings); });
 }
 } // namespace Fooyin

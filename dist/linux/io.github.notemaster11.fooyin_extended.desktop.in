@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=fooyin
+Name=fooyin Extended
 Type=Application
 GenericName=fooyin Music Player
 Comment=Manage and play your local music collection
@@ -8,9 +8,9 @@ Comment[ru]=Организация и воспроизведение вашей 
 Comment[sv]=Hantera och spela din lokala musiksamling
 Exec=fooyin %F
 TryExec=fooyin
-Icon=org.fooyin.fooyin
+Icon=io.github.notemaster11.fooyin_extended
 Terminal=false
 Categories=AudioVideo;Player;Qt;Audio;
 MimeType=@FOOYIN_MIMETYPES@
 StartupNotify=false
-StartupWMClass=fooyin
+StartupWMClass=fooyin-extended

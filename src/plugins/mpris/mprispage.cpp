@@ -118,8 +118,8 @@ MprisPage::MprisPage(SettingsManager* settings, QObject* parent)
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId("Fooyin.Page.Integrations.Mpris");
-    setName(tr("General"));
-    setCategory({tr("Integrations"), tr("MPRIS")});
+    setName(tr("MPRIS"));
+    setCategory({tr("Integrations")});
     setWidgetCreator([settings] { return new MprisPageWidget(settings); });
 }
 } // namespace Fooyin::Mpris

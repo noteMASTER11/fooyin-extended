@@ -52,6 +52,7 @@
 #include "guiapplication.h"
 #include "internalguisettings.h"
 #include "librarytree/librarytreecontroller.h"
+#include "librarytree/librarytreegroupeditordialog.h"
 #include "librarytree/librarytreewidget.h"
 #include "mainwindow.h"
 #include "nowplayingoutput/nowplayingoutputpage.h"
@@ -104,6 +105,7 @@
 #include "settings/searchpage.h"
 #include "settings/shellintegrationpage.h"
 #include "settings/shortcuts/shortcutspage.h"
+#include "settings/visualisationspage.h"
 #include "settings/widgets/statuswidgetpage.h"
 #include "splitters/splitterwidget.h"
 #include "splitters/tabstackwidget.h"
@@ -613,20 +615,26 @@ void Widgets::registerPages(SearchActionHandler& searchActions)
             Filters::FilterContextMenu::defaultDisabledSections()),
         this);
 
+    registerVisualisationPages(m_gui->editableLayout(), m_settings->settingsDialog(), this);
     new ArtworkGeneralPage(m_settings, m_coverRepository, this);
     new ArtworkSearchingPage(m_settings, this);
     new ArtworkSourcesPage(m_artworkFinder, m_settings, this);
     new ArtworkDownloadPage(m_settings, this);
     new LibraryGeneralPage(m_core->libraryManager(), m_core->library(), m_settings, this);
+    new AlbumListPage(m_libraryTreeController->groupRegistry(), m_settings->settingsDialog(), this);
     new LibraryMetadataPage(m_core->library(), m_settings, this);
     new LibraryRatingsPage(m_settings, this);
     new LibrarySortingPage(m_core->sortingRegistry(), m_settings, this);
     new Filters::LibraryFilterPage(m_libraryFilterRegistry, m_settings, this);
     new PlaybackPage(m_settings, this);
-    new PlaybackQueuePage(m_settings, this);
-    new NowPlayingOutputPage(m_core, this);
+    new OutputPage(m_core->engine(), m_settings, this);
+    new DevicePage(m_outputProfileManager, m_dspPresetRegistry, m_settings, this);
+    new DecoderPage(m_core->audioLoader().get(), m_core->pluginManager(), m_pluginSettingsRegistry.get(), m_settings,
+                    this);
     new DspManagerPage(m_core->dspChainStore(), m_dspPresetRegistry, m_dspSettingsRegistry.get(), m_settings, this);
     new FadingPage(m_settings, this);
+    new PlaybackQueuePage(m_settings, this);
+    new NowPlayingOutputPage(m_core, this);
     new PlaylistGeneralPage(m_settings, this);
     new PlaylistSavingPage(m_core->playlistLoader()->supportedSaveExtensions(), m_settings, this);
     new PlaylistColumnPage(m_playlistController->columnRegistry(), m_settings, this);
@@ -642,10 +650,6 @@ void Widgets::registerPages(SearchActionHandler& searchActions)
                      [this, pluginPage](const QString& filepath) { pluginPage->installPlugin(filepath, m_window); });
     new ShellIntegrationPage(m_settings, this);
     new ShortcutsPage(m_gui->actionManager(), m_settings, this);
-    new OutputPage(m_core->engine(), m_settings, this);
-    new DevicePage(m_outputProfileManager, m_dspPresetRegistry, m_settings, this);
-    new DecoderPage(m_core->audioLoader().get(), m_core->pluginManager(), m_pluginSettingsRegistry.get(), m_settings,
-                    this);
     new ReplayGainPage(m_settings, this);
     new NetworkPage(m_settings, this);
     new SearchPage(m_settings, this);
@@ -1055,7 +1059,7 @@ void Widgets::registerAdvancedSettings()
          .normalise   = {},
          .validate    = {}});
     advancedSettingsRegistry->add(
-        Settings::Core::Internal::Mp3TagWritingScheme, static_cast<int>(Mp3TagWritingScheme::Id3v2AndId3v1),
+        Settings::Core::Internal::Mp3TagWritingScheme, static_cast<int>(Mp3TagWritingScheme::Id3v2),
         {.category    = {tr("Tagging"), u"MP3"_s},
          .label       = tr("Tag writing scheme for untagged files"),
          .description = tr("Tag types created when writing an MP3 file that has no existing tags"),

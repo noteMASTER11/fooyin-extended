@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.notemaster11.fooyin_extended</id>
+  <launchable type="desktop-id">io.github.notemaster11.fooyin_extended.desktop</launchable>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>fooyin Extended</name>
+  <summary>Play your music and explore its spectrum, waveform and levels</summary>
+  <developer id="io.github.notemaster11"><name>noteMASTER11</name></developer>
+  <description>
+    <p>fooyin Extended is a Linux music player based on fooyin. It includes three Cockpit layouts with a live spectrogram, a full-track display, level meters and an oscilloscope.</p>
+    <p>Choose colours for each instrument, organise albums using custom scripts and switch between playback devices and DSP presets.</p>
+  </description>
+  <url type="homepage">https://github.com/noteMASTER11/fooyin-extended</url>
+  <url type="bugtracker">https://github.com/noteMASTER11/fooyin-extended/issues</url>
+  <provides><binary>fooyin</binary></provides>
+  <content_rating type="oars-1.1"/>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Turquoise layout with seven audio displays</caption>
+      <image>https://raw.githubusercontent.com/noteMASTER11/fooyin-extended/master/docs/screenshots/turquoise.png</image>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.5" date="2026-12-26">
+      <description><p>Three Cockpit layouts, tabbed preferences and native playback presets.</p></description>
+    </release>
+  </releases>
+</component>

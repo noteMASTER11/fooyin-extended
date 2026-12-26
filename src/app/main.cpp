@@ -237,9 +237,9 @@ int main(int argc, char** argv)
     Q_INIT_RESOURCE(data);
     Q_INIT_RESOURCE(icons);
 
-    QCoreApplication::setApplicationName(u"fooyin"_s);
+    QCoreApplication::setApplicationName(u"fooyin-extended"_s);
     QCoreApplication::setApplicationVersion(QStringLiteral(VERSION));
-    QGuiApplication::setDesktopFileName(u"org.fooyin.fooyin"_s);
+    QGuiApplication::setDesktopFileName(u"io.github.notemaster11.fooyin_extended"_s);
     QGuiApplication::setQuitOnLastWindowClosed(false);
 
 #ifdef Q_OS_WIN

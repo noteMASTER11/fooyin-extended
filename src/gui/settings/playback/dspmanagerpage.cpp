@@ -1312,7 +1312,8 @@ DspManagerPage::DspManagerPage(DspChainStore* chainStore, DspPresetRegistry* pre
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::DspManager);
-    setCategory({tr("Playback"), tr("DSP Manager")});
+    setName(tr("DSP Manager"));
+    setCategory({tr("Playback")});
     setWidgetCreator([chainStore, presetRegistry, settingsRegistry] {
         return new DspManagerPageWidget(chainStore, presetRegistry, settingsRegistry);
     });

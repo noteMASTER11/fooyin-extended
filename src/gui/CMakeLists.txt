@@ -664,6 +664,8 @@ set(SOURCES
     settings/search/searchactionsmodel.h
     settings/search/searchactionspage.cpp
     settings/search/searchactionspage.h
+    settings/visualisationspage.cpp
+    settings/visualisationspage.h
     settings/searchpage.cpp
     settings/searchpage.h
     settings/shellintegrationpage.cpp

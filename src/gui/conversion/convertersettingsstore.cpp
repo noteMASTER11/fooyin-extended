@@ -37,6 +37,39 @@ constexpr auto DataVersion               = 1;
 
 namespace Fooyin {
 namespace {
+
+std::vector<StoredConversionPreset> cockpitPresets()
+{
+    using E = EncoderMode;
+    std::vector<StoredConversionPreset> presets;
+    auto add = [&](const QString& name, const EncoderProfile& profile, const QString& pattern = u"%filename%"_s) {
+        StoredConversionPreset item;
+        item.name                               = name;
+        item.preset.name                        = name;
+        item.preset.id                          = u"cockpit-"_s + name;
+        item.preset.encoder.profile             = profile;
+        item.preset.destination.filenamePattern = pattern;
+        presets.push_back(std::move(item));
+    };
+    add(u"FLAC 8"_s,
+        {u"ffmpeg-flac"_s, u"flac"_s, u"FLAC"_s, u"flac"_s, u"flac"_s, u"flac"_s, E::LosslessCompression, 0, 0, 8});
+    add(u"MP3 Max (320)"_s,
+        {u"ffmpeg-mp3"_s, u"mp3"_s, u"MP3"_s, u"mp3"_s, u"mp3"_s, u"libmp3lame"_s, E::ConstantBitrate, 320, 2, 0});
+    add(u"MP3 VBR V2"_s,
+        {u"ffmpeg-mp3"_s, u"mp3"_s, u"MP3"_s, u"mp3"_s, u"mp3"_s, u"libmp3lame"_s, E::ConstantQuality, 192, 2, 2});
+    add(u"MP3 ABR160"_s,
+        {u"ffmpeg-mp3"_s, u"mp3"_s, u"MP3"_s, u"mp3"_s, u"mp3"_s, u"libmp3lame"_s, E::AverageBitrate, 160, 2, 0});
+    for(int q : {1, 6})
+        add(u"OGG Vorbis q"_s + QString::number(q),
+            {u"ffmpeg-vorbis"_s, u"vorbis"_s, u"Ogg Vorbis"_s, u"ogg"_s, u"ogg"_s, u"libvorbis"_s, E::ConstantQuality,
+             0, static_cast<double>(q)});
+    add(u"ALAC"_s,
+        {u"ffmpeg-alac"_s, u"alac"_s, u"Apple Lossless"_s, u"m4a"_s, u"ipod"_s, u"alac"_s, E::LosslessCompression});
+    add(u"Decode to WAV"_s, {u"ffmpeg-wav"_s, u"wav"_s, u"WAV"_s, u"wav"_s, u"wav"_s, u"pcm_s16le"_s, E::Default},
+        u"%filename%_%bitrate%kbps"_s);
+    return presets;
+}
+
 QByteArray conversionStateData(const char* key)
 {
     FyStateSettings stateSettings;
@@ -274,6 +307,9 @@ void setEncoderProfiles(const std::vector<StoredEncoderProfile>& profiles)
 std::vector<StoredConversionPreset> conversionPresets()
 {
     const FySettings settings;
+    if(!settings.contains(ConversionPresetsKey)) {
+        return cockpitPresets();
+    }
     return deserialiseConversionPresets(settings.value(ConversionPresetsKey).toByteArray());
 }
 

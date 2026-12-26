@@ -37,10 +37,10 @@ SortingRegistry::SortingRegistry(SettingsManager* settings, QObject* parent)
 void SortingRegistry::loadDefaults()
 {
     addDefaultItem({.id = 0, .name = tr("Album"), .script = u"%album% - $num(%disc%,2) - $num(%track%,2)"_s});
-    addDefaultItem(
-        {.id = 1, .name = tr("Artist"), .script = u"%artist% - %date% - $num(%disc%,2) - $num(%track%,2)"_s});
+    addDefaultItem({.id = 1, .name = tr("Artist"), .script = u"%artist% - %date%"_s});
     addDefaultItem({.id = 2, .name = tr("Title"), .script = u"%title%"_s});
     addDefaultItem({.id = 3, .name = tr("Track Number"), .script = u"$num(%disc%,2) - $num(%track%,2)"_s});
+    addDefaultItem({.id = 4, .name = tr("File Path"), .script = u"%filepath%"_s});
 }
 } // namespace Fooyin
 

@@ -1,118 +1,94 @@
-name: Build
+name: Linux packages
 
 on:
+  workflow_dispatch:
   workflow_call:
     inputs:
       version_suffix:
-        description: Optional suffix appended to the application and package version
         required: false
         type: string
         default: ''
       appimage_update_channel:
-        description: GitHub release channel used for AppImage updates
         required: false
         type: string
         default: latest
-      signing_policy_slug:
-        description: Optional SignPath signing policy slug for Windows artifacts
+      publish:
         required: false
-        type: string
-        default: ''
+        type: boolean
+        default: false
   push:
-    branches-ignore:
-      - update-translations
-    paths-ignore:
-      - '*.md'
-      - 'data/translations/**'
-  pull_request:
-    types: [opened, synchronize, reopened]
-    paths-ignore:
-      - '*.md'
-      - 'data/translations/**'
-  release:
-    types: [published]
+    tags: ['v*.*']
 
 permissions:
-  actions: write # needed to remove superseded build caches
-  contents: write # needed for vcpkg cache and release upload
+  contents: read
 
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: read
+        run: |
+          version=$(awk '$1 == "VERSION" {print $2; exit}' CMakeLists.txt)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+$ ]]
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            [[ "$GITHUB_REF_NAME" == "v$version" ]]
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
   linux:
-    name: Build Linux
+    needs: version
     uses: ./.github/workflows/build-linux.yml
     with:
       version_suffix: ${{ inputs.version_suffix || '' }}
-    secrets: inherit
-
-  freebsd:
-    name: Build FreeBSD
-    uses: ./.github/workflows/build-freebsd.yml
-    with:
-      version_suffix: ${{ inputs.version_suffix || '' }}
-    secrets: inherit
-
-  windows:
-    name: Build Windows
-    uses: ./.github/workflows/build-windows.yml
-    with:
-      version_suffix: ${{ inputs.version_suffix || '' }}
-      signing_policy_slug: ${{ github.event_name == 'release' && vars.SIGNPATH_RELEASE_POLICY_SLUG || inputs.signing_policy_slug || '' }}
-    secrets: inherit
-
-#  macos:
-#    name: Build macOS
-#    uses: ./.github/workflows/build-macos.yml
-#    with:
-#      version_suffix: ${{ inputs.version_suffix || '' }}
-#    secrets: inherit
 
   flatpak:
-    name: Build Flatpak
+    needs: version
     uses: ./.github/workflows/build-flatpak.yml
     with:
       version_suffix: ${{ inputs.version_suffix || '' }}
-    secrets: inherit
 
   appimage:
-    name: Build AppImage
+    needs: version
     uses: ./.github/workflows/build-appimage.yml
     with:
       version_suffix: ${{ inputs.version_suffix || '' }}
       update_channel: ${{ inputs.appimage_update_channel || 'latest' }}
-    secrets: inherit
 
-  attach:
-    name: Attach to release
-    if: github.event_name == 'release' && github.event.action == 'published'
+  release:
+    if: github.ref_type == 'tag' || (inputs.publish && github.ref == 'refs/heads/master')
+    needs: [version, linux, flatpak, appimage]
     runs-on: ubuntu-latest
-    needs:
-      - linux
-      - freebsd
-      - windows
-      - flatpak
-      - appimage
+    permissions:
+      contents: write
+      actions: read
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
-
-      - name: Download build artifacts
-        uses: actions/download-artifact@v8
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
         with:
-          pattern: '*.{rpm,deb,pkg,exe,zip,tar.xz,flatpak,AppImage,AppImage.zsync}'
+          pattern: 'fooyin-extended*'
           path: artifacts
           merge-multiple: true
           skip-decompress: true
-
-      - name: Check artifact files
-        run: ls -R ./artifacts
-
-      - name: Upload artifacts to release
-        uses: svenstaro/upload-release-action@v2
-        with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          tag: ${{ github.event.release.tag_name }}
-          file: ./artifacts/*
-          overwrite: true
-          file_glob: true
+      - name: Check assets and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          ./ci/check-release.sh artifacts "$VERSION"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            tag_args=(--verify-tag)
+          else
+            if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" ; then
+              echo "Release tag already exists" >&2
+              exit 1
+            fi
+            tag_args=(--target "$GITHUB_SHA")
+          fi
+          gh release create "v$VERSION" artifacts/* "${tag_args[@]}" --title "fooyin Extended v$VERSION" \
+            --notes-file "docs/releases/v$VERSION.md"

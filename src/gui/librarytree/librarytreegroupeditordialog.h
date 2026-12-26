@@ -19,10 +19,18 @@
 
 #pragma once
 
+#include <utils/settings/settingspage.h>
+
 #include <QDialog>
 
 namespace Fooyin {
 class LibraryTreeGroupRegistry;
+
+class AlbumListPage : public SettingsPage
+{
+public:
+    AlbumListPage(LibraryTreeGroupRegistry* groups, SettingsDialogController* controller, QObject* parent);
+};
 
 class LibraryTreeGroupEditorDialog : public QDialog
 {

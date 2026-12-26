@@ -1,0 +1,30 @@
+# Run makepkg in a directory containing this file and the git archive from CI.
+pkgname=fooyin-extended
+pkgver=0.5
+pkgrel=1
+pkgdesc='Native Linux music player with Cockpit layouts and tabbed preferences'
+arch=('x86_64')
+url='https://github.com/noteMASTER11/fooyin-extended'
+license=('GPL-3.0-or-later')
+conflicts=('fooyin')
+depends=(glibc libgcc libstdc++ icu qt6-base qt6-svg qt6-imageformats qtkeychain-qt6
+         kdsingleapplication qcoro taglib ffmpeg zlib hicolor-icon-theme alsa-lib
+         libpipewire libpulse jack sdl2-compat libcdio-paranoia libebur128 libgme
+         libopenmpt libarchive libsndfile opusfile libvorbis libsoxr flac soundtouch
+         mpg123 libprojectm libx11)
+makedepends=(cmake ninja qt6-tools)
+options=('!lto' '!debug')
+source=("$pkgname-$pkgver.tar.gz")
+# The workflow supplies this exact archive and replaces the checksum before makepkg.
+sha256sums=('SKIP')
+
+build() {
+    cmake -G Ninja -S "$pkgname-$pkgver" -B build \
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_PCH=ON
+    cmake --build build --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-4}"
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build --component fooyin
+}

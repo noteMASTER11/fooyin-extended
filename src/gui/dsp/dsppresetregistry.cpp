@@ -18,6 +18,7 @@
  */
 
 #include "dsppresetregistry.h"
+#include <utils/settings/settingsmanager.h>
 
 #include <ranges>
 
@@ -34,6 +35,14 @@ DspPresetRegistry::DspPresetRegistry(SettingsManager* settings, QObject* parent)
     });
 
     loadItems();
+    // Seed editable presets only once. Saving an empty list must keep it empty.
+    if(!settings->fileContains(u"DSP/ChainPresets"_s)) {
+        // The built-in FFmpeg resampler defaults to 48 kHz.
+        const Engine::DspDefinition rate{u"fooyin.dsp.resampler"_s, u"Resampler (FFmpeg)"_s, true, true, 1, {}};
+        const Engine::DspDefinition stereo{u"fooyin.dsp.downmixtostereo"_s, u"Downmix to stereo"_s, false, true, 2, {}};
+        addItem({.name = tr("Resample to 48 kHz"), .chain = {{rate}, {}}});
+        addItem({.name = tr("Multichannel to stereo"), .chain = {{stereo}, {}}});
+    }
 }
 
 DspPresetRegistry::ItemList DspPresetRegistry::presetsByName() const

@@ -1,0 +1,311 @@
+{
+    "Name": "Cockpit",
+    "Options": {
+        "ApplyTheme": true,
+        "ThemeOptions": 1
+    },
+    "Theme": "AAAAAgAAAAAAAAAAAAAADgBDAG8AYwBrAHAAaQB0AAAAABoAAAAFAAAAAAH//+7u6uri4gAAAAAAAQAAAAAB//+Hh4mJkJAAAAAAAAUAAAABAf//IyMlJSoqAAAAAAAFAAAAAgH//0ZGUFBbWwAAAAAABQAAAAMB//9VVVZWWFgAAAAAAAUAAAAEAf//DQ0PDxMTAAAAAAAFAAAABQH//zU1Nzc7OwAAAAAABQAAAAYB/////+LiXFwAAAAAAAEAAAAGAf//h4eJiZCQAAAAAAAFAAAABwH//////////wAAAAAABQAAAAgB/////+vrqqoAAAAAAAEAAAAIAf//h4eJiZCQAAAAAAAFAAAACQH//wkJCgoNDQAAAAAABQAAAAoB//8VFRcXGxsAAAAAAAUAAAALAf//AwMEBAUFAAAAAAAFAAAADAH//xgYT0/GxgAAAAAAAQAAAAwB//84OENDW1sAAAAAAAUAAAANAf//////////AAAAAAABAAAADQH//4eHiYmQkAAAAAAABQAAAA4B/////8XFUVEAAAAAAAUAAAAPAf//+/uYmF1dAAAAAAAFAAAAEAH//xEREhIXFwAAAAAABQAAABIB//8YGBkZHBwAAAAAAAUAAAATAf/////s7KurAAAAAAAFAAAAFAH//6qqqamlpQAAAAAABQAAABUB/////7OzIiIAAAAAAAAAAAACe30=",
+    "Version": 1,
+    "Widgets": [
+        {
+            "SplitterVertical": {
+                "Locked": [
+                    true,
+                    true,
+                    true,
+                    false,
+                    false,
+                    true
+                ],
+                "State": "AAAA/wAAAAEAAAAGAAAAHgAAAB0AAAA1AAABwgAAAQkAAAAXAP////8BAAAAAgA=",
+                "Widgets": [
+                    {
+                        "SplitterHorizontal": {
+                            "Locked": [
+                                true,
+                                false,
+                                true,
+                                true
+                            ],
+                            "State": "AAAA/wAAAAEAAAAEAAAAmgAABKYAAABLAAAAJAD/////AQAAAAEA",
+                            "Widgets": [
+                                {
+                                    "PlayerControls": {
+                                        "ShowNext": true,
+                                        "ShowPlayPause": true,
+                                        "ShowPrevious": true,
+                                        "ShowRandomTrack": true,
+                                        "ShowStop": true
+                                    }
+                                },
+                                {
+                                    "VUMeter": {
+                                        "BackgroundColour": "#050607",
+                                        "BarGradientColours": [
+                                            "#ffee27",
+                                            "#ffcf04",
+                                            "#ff9d05",
+                                            "#ff551b"
+                                        ],
+                                        "BarSections": 1,
+                                        "ChannelSpacing": 2,
+                                        "GridlinesColour": "#44381a",
+                                        "LegendColour": "#ffdf44",
+                                        "Orientation": 1,
+                                        "PeakColour": "#fff4c0",
+                                        "ShowBottomLabels": false,
+                                        "ShowLeftLabels": false,
+                                        "ShowPeaks": true,
+                                        "ShowRightLabels": false,
+                                        "ShowTopLabels": false,
+                                        "UpdateFps": 40,
+                                        "UseCustomColours": true
+                                    }
+                                },
+                                {
+                                    "PlaylistControls": {
+                                    }
+                                },
+                                {
+                                    "VolumeControls": {
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "SplitterHorizontal": {
+                            "State": "AAAA/wAAAAEAAAAEAAACDwAAAYYAAAEcAAAA+gD/////AQAAAAEA",
+                            "Widgets": [
+                                {
+                                    "OutputSelector": {
+                                        "ShowLabel": true
+                                    }
+                                },
+                                {
+                                    "DspSelector": {
+                                        "ShowLabel": true
+                                    }
+                                },
+                                {
+                                    "ReplayGainMode": {
+                                        "ShowLabel": true
+                                    }
+                                },
+                                {
+                                    "SearchBar": {
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "WaveBar": {
+                            "BgPlayedColour": "#050607",
+                            "BgUnplayedColour": "#050607",
+                            "CursorColour": "#f8ffff",
+                            "CursorWidth": 3,
+                            "Downmix": 2,
+                            "MaxPlayedColour": "#ff9907",
+                            "MaxUnplayedColour": "#ffe225",
+                            "MinPlayedColour": "#ff9907",
+                            "MinUnplayedColour": "#ffe225",
+                            "Mode": 1,
+                            "NormaliseToPeak": true,
+                            "SeekingCursorColour": "#3dcfff",
+                            "ShowCursor": true,
+                            "ShowLabels": false,
+                            "UseCustomColours": true
+                        }
+                    },
+                    {
+                        "SplitterHorizontal": {
+                            "State": "AAAA/wAAAAEAAAADAAABGAAAA4sAAAElAP////8BAAAAAQA=",
+                            "Widgets": [
+                                {
+                                    "LibraryTree": {
+                                    }
+                                },
+                                {
+                                    "PlaylistTabs": {
+                                        "Widgets": [
+                                            {
+                                                "Playlist": {
+                                                    "Columns": "8:132|2|1|7:2|9:132|11:2",
+                                                    "HeaderState": "AAAAdXjaY2BgYGNgYBDBgUFyIMAIxExAzAzELEDMCpKz3/L38zbXhaftzxYsvs5lW2h//dxNsXZtJvsdAkm+lz6ust8O5R9oFsqb3hsAMoTh/////wF/6xwW"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "TabStack": {
+                                        "Position": "North",
+                                        "State": "Track\u001fInfo\u001fLyrics",
+                                        "Widgets": [
+                                            {
+                                                "SplitterVertical": {
+                                                    "State": "AAAA/wAAAAEAAAACAAAA/wAAAJMA/////wEAAAACAA==",
+                                                    "Widgets": [
+                                                        {
+                                                            "ArtworkPanel": {
+                                                            }
+                                                        },
+                                                        {
+                                                            "Spectrogram": {
+                                                                "ChannelMode": 1,
+                                                                "Colours": [
+                                                                    "#050607",
+                                                                    "#161323",
+                                                                    "#543033",
+                                                                    "#994316",
+                                                                    "#dd7d14",
+                                                                    "#ffd139",
+                                                                    "#fff7b6"
+                                                                ],
+                                                                "CursorColour": "#ffffff",
+                                                                "CursorWidth": 2,
+                                                                "FftSize": 4096,
+                                                                "LogFrequency": true,
+                                                                "MaxDb": 0,
+                                                                "MinDb": -80,
+                                                                "PresentationMode": 2,
+                                                                "ShowBottomLabels": false,
+                                                                "ShowCursor": true,
+                                                                "ShowLeftLabels": false,
+                                                                "TimeColumns": 1024
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "SelectionInfo": {
+                                                }
+                                            },
+                                            {
+                                                "Lyrics": {
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "SplitterHorizontal": {
+                            "Locked": [
+                                false,
+                                true,
+                                false
+                            ],
+                            "State": "AAAA/wAAAAEAAAADAAADogAAAEsAAAHbAP////8BAAAAAQA=",
+                            "Widgets": [
+                                {
+                                    "SplitterVertical": {
+                                        "State": "AAAA/wAAAAEAAAACAAAAaAAAAJ0A/////wEAAAACAA==",
+                                        "Widgets": [
+                                            {
+                                                "Oscilloscope": {
+                                                    "BackgroundColour": "#050607",
+                                                    "CurveDurationMs": 100,
+                                                    "DownmixMode": 0,
+                                                    "Orientation": 1,
+                                                    "ShowZeroLine": true,
+                                                    "UpdateFps": 50,
+                                                    "UseCustomColours": true,
+                                                    "WaveformColour": "#ffe852",
+                                                    "ZeroLineColour": "#443716",
+                                                    "ZoomPercent": 110
+                                                }
+                                            },
+                                            {
+                                                "Spectrum": {
+                                                    "AmplitudeMaxDb": 0,
+                                                    "AmplitudeMinDb": -65,
+                                                    "BackgroundColour": "#050607",
+                                                    "BandCount": 64,
+                                                    "BarGradientColours": [
+                                                        "#ff551b",
+                                                        "#ff9d05",
+                                                        "#ffcf04",
+                                                        "#ffee27"
+                                                    ],
+                                                    "BarSections": 1,
+                                                    "BarSpacing": 2,
+                                                    "FftSize": 8192,
+                                                    "FftSizingMode": 0,
+                                                    "HorizontalGridColour": "#44381a",
+                                                    "MaxFrequencyHz": 20000,
+                                                    "MinFrequencyHz": 28,
+                                                    "PeaksColour": "#ffde5b",
+                                                    "PeaksEnabled": true,
+                                                    "ShowTooltip": true,
+                                                    "TextColour": "#ffdf44",
+                                                    "UpdateFps": 40,
+                                                    "UseCustomColours": true
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "PeakMeter": {
+                                        "BackgroundColour": "#050607",
+                                        "BarGradientColours": [
+                                            "#ffee27",
+                                            "#ffcf04",
+                                            "#ff9d05",
+                                            "#ff551b"
+                                        ],
+                                        "BarSections": 1,
+                                        "ChannelSpacing": 2,
+                                        "GridlinesColour": "#44381a",
+                                        "LegendColour": "#ffdf44",
+                                        "Orientation": 2,
+                                        "PeakColour": "#fff4c0",
+                                        "ShowBottomLabels": true,
+                                        "ShowLeftLabels": false,
+                                        "ShowPeaks": true,
+                                        "ShowRightLabels": true,
+                                        "ShowTopLabels": false,
+                                        "UpdateFps": 40,
+                                        "UseCustomColours": true
+                                    }
+                                },
+                                {
+                                    "Spectrogram": {
+                                        "ChannelMode": 0,
+                                        "ChannelSpacing": 2,
+                                        "Colours": [
+                                            "#050607",
+                                            "#211425",
+                                            "#662036",
+                                            "#be341f",
+                                            "#f47312",
+                                            "#ffc300",
+                                            "#fff298"
+                                        ],
+                                        "FftSize": 4096,
+                                        "LogFrequency": true,
+                                        "MaxDb": 0,
+                                        "MinDb": -80,
+                                        "PresentationMode": 0,
+                                        "ShowBottomLabels": false,
+                                        "ShowLeftLabels": true,
+                                        "TimeColumns": 512
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "StatusBar": {
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

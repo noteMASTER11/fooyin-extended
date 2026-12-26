@@ -1213,7 +1213,7 @@ GuiThemesPage::GuiThemesPage(ThemeRegistry* colourRegistry, SettingsManager* set
 {
     setId(Constants::Page::InterfaceTheme);
     setName(tr("Theme"));
-    setCategory({tr("Interface"), tr("Theme")});
+    setCategory({tr("Display")});
     setWidgetCreator([this] { return new GuiColoursPageWidget(m_themeRegistry, m_settings, this); });
 
     auto* editAppearance = new QAction(tr("Edit theme appearance…"), this);

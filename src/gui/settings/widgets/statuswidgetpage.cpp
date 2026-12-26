@@ -177,8 +177,8 @@ StatusWidgetPage::StatusWidgetPage(SettingsManager* settings, QObject* parent)
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::StatusWidget);
-    setName(tr("General"));
-    setCategory({tr("Interface"), tr("Status Bar")});
+    setName(tr("Status Bar"));
+    setCategory({tr("Display")});
     setWidgetCreator([settings] { return new StatusWidgetPageWidget(settings); });
 }
 } // namespace Fooyin

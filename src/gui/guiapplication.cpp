@@ -867,9 +867,6 @@ void GuiApplication::initialise()
     const auto openMainWindow = [this] {
         m_mainWindow->open();
         Q_EMIT startupFinished();
-        if(m_settings->value<Settings::Core::FirstRun>()) {
-            QMetaObject::invokeMethod(this, &GuiApplication::showQuickSetup, Qt::QueuedConnection);
-        }
         QMetaObject::invokeMethod(m_mainWindow.get(), [this] { checkTracksNeedUpdate(); }, Qt::QueuedConnection);
     };
 

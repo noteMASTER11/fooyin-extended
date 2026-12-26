@@ -52,13 +52,22 @@ CoverPaths defaultCoverPaths()
 {
     CoverPaths paths;
 
+    paths.frontCoverPaths.append(u"%path%/front.jpg"_s);
+    paths.frontCoverPaths.append(u"%path%/cover.jpg"_s);
+    paths.frontCoverPaths.append(u"%path%/%filename%.jpg"_s);
+    paths.frontCoverPaths.append(u"%path%/%album%.jpg"_s);
+    paths.frontCoverPaths.append(u"%path%/folder.jpg"_s);
+    paths.frontCoverPaths.append(u"%path%/folder.gif"_s);
+    paths.frontCoverPaths.append(u"%path%/folder.png"_s);
     paths.frontCoverPaths.append(u"%path%/folder.*"_s);
     paths.frontCoverPaths.append(u"%path%/cover.*"_s);
     paths.frontCoverPaths.append(u"%path%/front.*"_s);
     paths.frontCoverPaths.append(u"%path%/../Artwork/folder.*"_s);
 
+    paths.backCoverPaths.append(u"%path%/back.jpg"_s);
     paths.backCoverPaths.append(u"%path%/back.*"_s);
 
+    paths.artistPaths.append(u"%path%/artist.jpg"_s);
     paths.artistPaths.append(u"%path%/artist.*"_s);
     paths.artistPaths.append(u"%path%/%albumartist%.*"_s);
 
@@ -121,7 +130,7 @@ GuiSettings::GuiSettings(SettingsManager* settingsManager)
     m_settings->createSetting<StarRatingSize>(17, u"Interface/StarRatingSize"_s);
     m_settings->createSetting<UseCustomRatingSymbols>(false, u"Interface/UseCustomRatingSymbols"_s);
     m_settings->createSetting<RatingSymbolFont>(QVariant{}, u"Interface/RatingSymbolFont"_s);
-    m_settings->createSetting<Style>(QString{}, u"Interface/Style"_s);
+    m_settings->createSetting<Style>(u"Fusion"_s, u"Interface/Style"_s);
     m_settings->createTempSetting<MainWindowPixelRatio>(1.0);
     m_settings->createSetting<SeekStepSmall>(4000, u"Interface/SeekIncrement"_s);
     m_settings->createSetting<SeekStepLarge>(30000, u"Interface/SeekIncrementLarge"_s);
@@ -136,7 +145,7 @@ GuiSettings::GuiSettings(SettingsManager* settingsManager)
     m_settings->createSetting<VolumeControlStepSmall>(1.0, u"Controls/VolumeControlStepSmall"_s);
     m_settings->createSetting<VolumeControlStepLarge>(5.0, u"Controls/VolumeControlStepLarge"_s);
     m_settings->createSetting<SearchSuccessClear>(true, u"Searching/ClearOnSuccess"_s);
-    m_settings->createSetting<SearchAutoDelay>(1, u"Searching/AutoDelay"_s);
+    m_settings->createSetting<SearchAutoDelay>(9, u"Searching/AutoDelay"_s);
     m_settings->createSetting<SearchPlaylistName>(SearchWidget::defaultPlaylistName(), u"Searching/PlaylistName"_s);
     m_settings->createSetting<SearchPlaylistAppendSearch>(false, u"Searching/AppendSearchToPlaylist"_s);
     m_settings->createSetting<SearchSuccessFocus>(true, u"Searching/FocusOnSuccess"_s);
@@ -209,7 +218,7 @@ GuiSettings::GuiSettings(SettingsManager* settingsManager)
     m_settings->createTempSetting<Internal::SystemPalette>(QApplication::palette());
     m_settings->createTempSetting<Settings::Gui::ResolvedAppStyle>(QVariant::fromValue(appStyle()));
 
-    m_settings->createSetting<Internal::WindowTitleTrackScript>(u"[%albumartist% - ]%title% \"[fooyin]\""_s,
+    m_settings->createSetting<Internal::WindowTitleTrackScript>(u"[%albumartist% - ]%title% \"[fooyin Extended]\""_s,
                                                                 u"Interface/WindowTitleTrackScript"_s);
     m_settings->createSetting<Internal::TrackCoverPaths>(QVariant::fromValue(defaultCoverPaths()), u"Artwork/Paths"_s);
     m_settings->createSetting<Internal::TrackCoverSourcePreference>(

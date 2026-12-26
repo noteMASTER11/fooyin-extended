@@ -141,7 +141,7 @@ LyricsSourcesPage::LyricsSourcesPage(LyricsFinder* lyricsFinder, SettingsManager
 {
     setId(Constants::Page::LyricsSources);
     setName(tr("Sources"));
-    setCategory({tr("Lyrics"), tr("Sources")});
+    setCategory({tr("Lyrics")});
     setRelativePosition(SettingsPageRelativePosition::After, ::Fooyin::Constants::Page::PlaylistGeneral);
     setWidgetCreator([lyricsFinder, settings] { return new LyricsSourcesPageWidget(lyricsFinder, settings); });
 }

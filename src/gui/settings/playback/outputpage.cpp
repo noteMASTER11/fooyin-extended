@@ -385,8 +385,8 @@ OutputPage::OutputPage(EngineController* engine, SettingsManager* settings, QObj
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::Output);
-    setName(tr("General"));
-    setCategory({tr("Playback"), tr("Output")});
+    setName(tr("Output"));
+    setCategory({tr("Playback")});
     setWidgetCreator([engine, settings] { return new OutputPageWidget(engine, settings); });
 }
 } // namespace Fooyin

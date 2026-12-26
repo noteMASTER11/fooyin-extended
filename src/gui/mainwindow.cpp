@@ -224,7 +224,7 @@ void MainWindow::setTitle(const QString& title)
 
 void MainWindow::resetTitle()
 {
-    setTitle(u"fooyin"_s);
+    setTitle(u"fooyin Extended"_s);
 }
 
 void MainWindow::showHiddenMenu(QAction* activeAction, QWidget* anchor)
@@ -257,7 +257,7 @@ ToolbarManager* MainWindow::toolbarManager() const
 
 QSize MainWindow::sizeHint() const
 {
-    return Utils::proportionateSize(this, 0.6, 0.6);
+    return Utils::proportionateSize(this, 0.84, 0.84);
 }
 
 bool MainWindow::eventFilter(QObject* watched, QEvent* event)

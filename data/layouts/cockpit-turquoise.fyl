@@ -1,0 +1,713 @@
+{
+    "Name": "Cockpit Turquoise",
+    "Options": {
+        "ApplyTheme": true,
+        "ThemeOptions": 1
+    },
+    "Theme": "AAAAAgAAAAAAAAAAAAAAIgBDAG8AYwBrAHAAaQB0ACAAVAB1AHIAcQB1AG8AaQBzAGUAAAAAGgAAAAUAAAAAAf//0ND4+PLyAAAAAAABAAAAAAH//4eHiYmQkAAAAAAABQAAAAEB//8TEysrMTEAAAAAAAUAAAACAf//MDBgYGRkAAAAAAAFAAAAAwH//zAwdXV0dAAAAAAABQAAAAQB//8EBBAQFRUAAAAAAAUAAAAFAf//HBxCQkhIAAAAAAAFAAAABgH//39/9fXX1wAAAAAAAQAAAAYB//+Hh4mJkJAAAAAAAAUAAAAHAf//////////AAAAAAAFAAAACAH//52d///f3wAAAAAAAQAAAAgB//+Hh4mJkJAAAAAAAAUAAAAJAf//BAQQEBMTAAAAAAAFAAAACgH//wcHGBgdHQAAAAAABQAAAAsB//8DAwQEBQUAAAAAAAUAAAAMAf//AABkZGNjAAAAAAABAAAADAH//xYWQUFISAAAAAAABQAAAA0B//////////8AAAAAAAEAAAANAf//h4eJiZCQAAAAAAAFAAAADgH//1VV9/ff3wAAAAAABQAAAA8B//9bW9XV/PwAAAAAAAUAAAAQAf//CAgZGR4eAAAAAAAFAAAAEgH//wwMJiYtLQAAAAAABQAAABMB///T0///9vYAAAAAAAUAAAAUAf//e3uxsbe3AAAAAAAFAAAAFQH//wAA4uK6ugAAAAAAAAAAAAJ7fQ==",
+    "Version": 1,
+    "Widgets": [
+        {
+            "SplitterVertical": {
+                "Locked": [
+                    true,
+                    true,
+                    true,
+                    false,
+                    false,
+                    true
+                ],
+                "State": "AAAA/wAAAAEAAAAGAAAAHgAAAB0AAAA1AAABwgAAAQkAAAAXAP////8BAAAAAgA=",
+                "Widgets": [
+                    {
+                        "SplitterHorizontal": {
+                            "Locked": [
+                                true,
+                                false,
+                                true,
+                                true
+                            ],
+                            "State": "AAAA/wAAAAEAAAAEAAAAmgAABKYAAABLAAAAJAD/////AQAAAAEA",
+                            "Widgets": [
+                                {
+                                    "PlayerControls": {
+                                        "ShowNext": true,
+                                        "ShowPlayPause": true,
+                                        "ShowPrevious": true,
+                                        "ShowRandomTrack": true,
+                                        "ShowStop": true
+                                    }
+                                },
+                                {
+                                    "VUMeter": {
+                                        "BackgroundColour": "#020b10",
+                                        "BarGradient": {
+                                            "linearGradient": {
+                                                "orientation": "alongControl",
+                                                "stops": [
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff60ff92"
+                                                        },
+                                                        "position": 0
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff1bfbaa"
+                                                        },
+                                                        "position": 0.2
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff04ebc6"
+                                                        },
+                                                        "position": 0.4
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff02d7ed"
+                                                        },
+                                                        "position": 0.6
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff1abaff"
+                                                        },
+                                                        "position": 0.8
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff448aff"
+                                                        },
+                                                        "position": 1
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "BarSections": 1,
+                                        "ChannelSpacing": 2,
+                                        "GridlinesColour": "#14393a",
+                                        "LegendColour": "#8fe5df",
+                                        "Orientation": 1,
+                                        "PeakColour": "#c9fff3",
+                                        "ShowBottomLabels": false,
+                                        "ShowLeftLabels": false,
+                                        "ShowPeaks": true,
+                                        "ShowRightLabels": false,
+                                        "ShowTopLabels": false,
+                                        "UpdateFps": 40,
+                                        "UseCustomColours": true
+                                    }
+                                },
+                                {
+                                    "PlaylistControls": {
+                                    }
+                                },
+                                {
+                                    "VolumeControls": {
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "SplitterHorizontal": {
+                            "State": "AAAA/wAAAAEAAAAEAAACDwAAAYYAAAEcAAAA+gD/////AQAAAAEA",
+                            "Widgets": [
+                                {
+                                    "OutputSelector": {
+                                        "ShowLabel": true
+                                    }
+                                },
+                                {
+                                    "DspSelector": {
+                                        "ShowLabel": true
+                                    }
+                                },
+                                {
+                                    "ReplayGainMode": {
+                                        "ShowLabel": true
+                                    }
+                                },
+                                {
+                                    "SearchBar": {
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "WaveBar": {
+                            "BgPlayedColour": "#041b20",
+                            "BgUnplayedColour": "#020b10",
+                            "CursorColour": "#ffffff",
+                            "CursorWidth": 3,
+                            "Downmix": 2,
+                            "MaxPlayedColour": {
+                                "linearGradient": {
+                                    "orientation": "horizontal",
+                                    "stops": [
+                                        {
+                                            "colour": {
+                                                "colour": "#ff2da86c"
+                                            },
+                                            "position": 0
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff0cb481"
+                                            },
+                                            "position": 0.2
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff05b7a9"
+                                            },
+                                            "position": 0.4
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff08a3b6"
+                                            },
+                                            "position": 0.6
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff1084c2"
+                                            },
+                                            "position": 0.8
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff2869bf"
+                                            },
+                                            "position": 1
+                                        }
+                                    ]
+                                }
+                            },
+                            "MaxUnplayedColour": {
+                                "linearGradient": {
+                                    "orientation": "horizontal",
+                                    "stops": [
+                                        {
+                                            "colour": {
+                                                "colour": "#ff70ffa1"
+                                            },
+                                            "position": 0
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff26f9af"
+                                            },
+                                            "position": 0.2
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff00ebca"
+                                            },
+                                            "position": 0.4
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff05e2ee"
+                                            },
+                                            "position": 0.6
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff19c9fc"
+                                            },
+                                            "position": 0.8
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff36a7ff"
+                                            },
+                                            "position": 1
+                                        }
+                                    ]
+                                }
+                            },
+                            "MinPlayedColour": {
+                                "linearGradient": {
+                                    "orientation": "horizontal",
+                                    "stops": [
+                                        {
+                                            "colour": {
+                                                "colour": "#ff2da86c"
+                                            },
+                                            "position": 0
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff0cb481"
+                                            },
+                                            "position": 0.2
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff05b7a9"
+                                            },
+                                            "position": 0.4
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff08a3b6"
+                                            },
+                                            "position": 0.6
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff1084c2"
+                                            },
+                                            "position": 0.8
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff2869bf"
+                                            },
+                                            "position": 1
+                                        }
+                                    ]
+                                }
+                            },
+                            "MinUnplayedColour": {
+                                "linearGradient": {
+                                    "orientation": "horizontal",
+                                    "stops": [
+                                        {
+                                            "colour": {
+                                                "colour": "#ff70ffa1"
+                                            },
+                                            "position": 0
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff26f9af"
+                                            },
+                                            "position": 0.2
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff00ebca"
+                                            },
+                                            "position": 0.4
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff05e2ee"
+                                            },
+                                            "position": 0.6
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff19c9fc"
+                                            },
+                                            "position": 0.8
+                                        },
+                                        {
+                                            "colour": {
+                                                "colour": "#ff36a7ff"
+                                            },
+                                            "position": 1
+                                        }
+                                    ]
+                                }
+                            },
+                            "Mode": 1,
+                            "NormaliseToPeak": true,
+                            "SeekingCursorColour": "#acffcd",
+                            "ShowCursor": true,
+                            "ShowLabels": false,
+                            "UseCustomColours": true
+                        }
+                    },
+                    {
+                        "SplitterHorizontal": {
+                            "State": "AAAA/wAAAAEAAAADAAABGAAAA4sAAAElAP////8BAAAAAQA=",
+                            "Widgets": [
+                                {
+                                    "LibraryTree": {
+                                    }
+                                },
+                                {
+                                    "PlaylistTabs": {
+                                        "Widgets": [
+                                            {
+                                                "Playlist": {
+                                                    "Columns": "8:132|2|1|7:2|9:132|11:2",
+                                                    "HeaderState": "AAAAdXjaY2BgYGNgYBDBgUFyIMAIxExAzAzELEDMCpKz3/L38zbXhaftzxYsvs5lW2h//dxNsXZtJvsdAkm+lz6ust8O5R9oFsqb3hsAMoTh/////wF/6xwW"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "TabStack": {
+                                        "Position": "North",
+                                        "State": "Track\u001fInfo\u001fLyrics",
+                                        "Widgets": [
+                                            {
+                                                "SplitterVertical": {
+                                                    "State": "AAAA/wAAAAEAAAACAAAA/wAAAJMA/////wEAAAACAA==",
+                                                    "Widgets": [
+                                                        {
+                                                            "ArtworkPanel": {
+                                                            }
+                                                        },
+                                                        {
+                                                            "Spectrogram": {
+                                                                "ChannelMode": 1,
+                                                                "CursorColour": "#ffffff",
+                                                                "CursorWidth": 2,
+                                                                "FftSize": 4096,
+                                                                "Gradient": {
+                                                                    "linearGradient": {
+                                                                        "orientation": "alongControl",
+                                                                        "stops": [
+                                                                            {
+                                                                                "colour": {
+                                                                                    "colour": "#ff020b10"
+                                                                                },
+                                                                                "position": 0
+                                                                            },
+                                                                            {
+                                                                                "colour": {
+                                                                                    "colour": "#ff081d2c"
+                                                                                },
+                                                                                "position": 0.14285714285714285
+                                                                            },
+                                                                            {
+                                                                                "colour": {
+                                                                                    "colour": "#ff133f60"
+                                                                                },
+                                                                                "position": 0.2857142857142857
+                                                                            },
+                                                                            {
+                                                                                "colour": {
+                                                                                    "colour": "#ff075f8f"
+                                                                                },
+                                                                                "position": 0.42857142857142855
+                                                                            },
+                                                                            {
+                                                                                "colour": {
+                                                                                    "colour": "#ff009dad"
+                                                                                },
+                                                                                "position": 0.5714285714285714
+                                                                            },
+                                                                            {
+                                                                                "colour": {
+                                                                                    "colour": "#ff07d5bb"
+                                                                                },
+                                                                                "position": 0.7142857142857143
+                                                                            },
+                                                                            {
+                                                                                "colour": {
+                                                                                    "colour": "#ff58f7aa"
+                                                                                },
+                                                                                "position": 0.8571428571428571
+                                                                            },
+                                                                            {
+                                                                                "colour": {
+                                                                                    "colour": "#ffdbfff1"
+                                                                                },
+                                                                                "position": 1
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "LogFrequency": true,
+                                                                "MaxDb": 0,
+                                                                "MinDb": -80,
+                                                                "PresentationMode": 2,
+                                                                "ShowBottomLabels": false,
+                                                                "ShowCursor": true,
+                                                                "ShowLeftLabels": false,
+                                                                "TimeColumns": 1024
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "SelectionInfo": {
+                                                }
+                                            },
+                                            {
+                                                "Lyrics": {
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "SplitterHorizontal": {
+                            "Locked": [
+                                false,
+                                true,
+                                false
+                            ],
+                            "State": "AAAA/wAAAAEAAAADAAADogAAAEsAAAHbAP////8BAAAAAQA=",
+                            "Widgets": [
+                                {
+                                    "SplitterVertical": {
+                                        "State": "AAAA/wAAAAEAAAACAAAAaAAAAJ0A/////wEAAAACAA==",
+                                        "Widgets": [
+                                            {
+                                                "Oscilloscope": {
+                                                    "BackgroundColour": "#020b10",
+                                                    "CurveDurationMs": 100,
+                                                    "DownmixMode": 0,
+                                                    "Orientation": 1,
+                                                    "ShowZeroLine": true,
+                                                    "UpdateFps": 50,
+                                                    "UseCustomColours": true,
+                                                    "WaveformColour": {
+                                                        "linearGradient": {
+                                                            "orientation": "horizontal",
+                                                            "stops": [
+                                                                {
+                                                                    "colour": {
+                                                                        "colour": "#ff8cffb5"
+                                                                    },
+                                                                    "position": 0
+                                                                },
+                                                                {
+                                                                    "colour": {
+                                                                        "colour": "#ff24ffd1"
+                                                                    },
+                                                                    "position": 0.3333333333333333
+                                                                },
+                                                                {
+                                                                    "colour": {
+                                                                        "colour": "#ff30e3ff"
+                                                                    },
+                                                                    "position": 0.6666666666666666
+                                                                },
+                                                                {
+                                                                    "colour": {
+                                                                        "colour": "#ff51baff"
+                                                                    },
+                                                                    "position": 1
+                                                                }
+                                                            ]
+                                                        }
+                                                    },
+                                                    "ZeroLineColour": "#11383b",
+                                                    "ZoomPercent": 110
+                                                }
+                                            },
+                                            {
+                                                "Spectrum": {
+                                                    "AmplitudeMaxDb": 0,
+                                                    "AmplitudeMinDb": -65,
+                                                    "BackgroundColour": "#020b10",
+                                                    "BandCount": 64,
+                                                    "BarGradient": {
+                                                        "linearGradient": {
+                                                            "orientation": "horizontal",
+                                                            "stops": [
+                                                                {
+                                                                    "colour": {
+                                                                        "colour": "#ff60ff92"
+                                                                    },
+                                                                    "position": 0
+                                                                },
+                                                                {
+                                                                    "colour": {
+                                                                        "colour": "#ff1bfbb1"
+                                                                    },
+                                                                    "position": 0.2
+                                                                },
+                                                                {
+                                                                    "colour": {
+                                                                        "colour": "#ff00edc1"
+                                                                    },
+                                                                    "position": 0.4
+                                                                },
+                                                                {
+                                                                    "colour": {
+                                                                        "colour": "#ff00dde4"
+                                                                    },
+                                                                    "position": 0.6
+                                                                },
+                                                                {
+                                                                    "colour": {
+                                                                        "colour": "#ff00c8fa"
+                                                                    },
+                                                                    "position": 0.8
+                                                                },
+                                                                {
+                                                                    "colour": {
+                                                                        "colour": "#ff269eff"
+                                                                    },
+                                                                    "position": 1
+                                                                }
+                                                            ]
+                                                        }
+                                                    },
+                                                    "BarSections": 1,
+                                                    "BarSpacing": 2,
+                                                    "FftSize": 8192,
+                                                    "FftSizingMode": 0,
+                                                    "GradientOrientation": 1,
+                                                    "HorizontalGridColour": "#133036",
+                                                    "MaxFrequencyHz": 20000,
+                                                    "MinFrequencyHz": 28,
+                                                    "PeaksColour": "#bdfff0",
+                                                    "PeaksEnabled": true,
+                                                    "ShowTooltip": true,
+                                                    "TextColour": "#88e5df",
+                                                    "UpdateFps": 40,
+                                                    "UseCustomColours": true
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "PeakMeter": {
+                                        "BackgroundColour": "#020b10",
+                                        "BarGradient": {
+                                            "linearGradient": {
+                                                "orientation": "alongControl",
+                                                "stops": [
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff60ff92"
+                                                        },
+                                                        "position": 0
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff1bfbaa"
+                                                        },
+                                                        "position": 0.2
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff04ebc6"
+                                                        },
+                                                        "position": 0.4
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff02d7ed"
+                                                        },
+                                                        "position": 0.6
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff1abaff"
+                                                        },
+                                                        "position": 0.8
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff448aff"
+                                                        },
+                                                        "position": 1
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "BarSections": 1,
+                                        "ChannelSpacing": 2,
+                                        "GridlinesColour": "#14393a",
+                                        "LegendColour": "#8fe5df",
+                                        "Orientation": 2,
+                                        "PeakColour": "#c9fff3",
+                                        "ShowBottomLabels": true,
+                                        "ShowLeftLabels": false,
+                                        "ShowPeaks": true,
+                                        "ShowRightLabels": true,
+                                        "ShowTopLabels": false,
+                                        "UpdateFps": 40,
+                                        "UseCustomColours": true
+                                    }
+                                },
+                                {
+                                    "Spectrogram": {
+                                        "ChannelMode": 0,
+                                        "ChannelSpacing": 2,
+                                        "FftSize": 4096,
+                                        "Gradient": {
+                                            "linearGradient": {
+                                                "orientation": "alongControl",
+                                                "stops": [
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff020b10"
+                                                        },
+                                                        "position": 0
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff061b30"
+                                                        },
+                                                        "position": 0.14285714285714285
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff0d3b69"
+                                                        },
+                                                        "position": 0.2857142857142857
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff036aa3"
+                                                        },
+                                                        "position": 0.42857142857142855
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff00adc6"
+                                                        },
+                                                        "position": 0.5714285714285714
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff05e9c7"
+                                                        },
+                                                        "position": 0.7142857142857143
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ff6affab"
+                                                        },
+                                                        "position": 0.8571428571428571
+                                                    },
+                                                    {
+                                                        "colour": {
+                                                            "colour": "#ffd9ffdf"
+                                                        },
+                                                        "position": 1
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "LogFrequency": true,
+                                        "MaxDb": 0,
+                                        "MinDb": -80,
+                                        "PresentationMode": 0,
+                                        "ShowBottomLabels": false,
+                                        "ShowLeftLabels": true,
+                                        "TimeColumns": 512
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "StatusBar": {
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

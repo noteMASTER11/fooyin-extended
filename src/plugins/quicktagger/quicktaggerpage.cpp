@@ -109,8 +109,8 @@ QuickTaggerPage::QuickTaggerPage(SettingsManager* settings, QObject* parent)
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::QuickTagger);
-    setName(QObject::tr("Quick Tagger"));
-    setCategory({QObject::tr("Tagging"), QObject::tr("Quick Tagger")});
+    setName(tr("Quick Tagger"));
+    setCategory({tr("Tagging")});
     setRelativePosition(SettingsPageRelativePosition::After, ::Fooyin::Constants::Page::PlaylistGeneral);
     setWidgetCreator([settings] { return new QuickTaggerPageWidget{settings}; });
 }

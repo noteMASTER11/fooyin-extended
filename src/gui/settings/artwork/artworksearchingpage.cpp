@@ -138,7 +138,7 @@ ArtworkSearchingPage::ArtworkSearchingPage(SettingsManager* settings, QObject* p
 {
     setId(Constants::Page::ArtworkSearching);
     setName(tr("Searching"));
-    setCategory({tr("Interface"), tr("Artwork")});
+    setCategory({tr("Display"), tr("Artwork")});
     setWidgetCreator([settings] { return new ArtworkSearchingPageWidget(settings); });
 }
 } // namespace Fooyin

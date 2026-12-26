@@ -267,7 +267,8 @@ LibraryGeneralPageWidget::LibraryGeneralPageWidget(LibraryManager* libraryManage
                    "shown in the directory picker, cannot be read, or becomes unavailable after restarting fooyin, "
                    "grant access to that directory under <code>Filesystem</code> in Flatseal, or run the following "
                    "command after replacing the example path:</p>"
-                   "<pre>flatpak override --user --filesystem=&quot;/path/to/music&quot; org.fooyin.fooyin</pre>"
+                   "<pre>flatpak override --user --filesystem=&quot;/path/to/music&quot; "
+                   "io.github.notemaster11.fooyin_extended</pre>"
                    "<p>Restart fooyin after changing its permissions.</p>"));
             messageBox.exec();
         });
@@ -522,8 +523,8 @@ LibraryGeneralPage::LibraryGeneralPage(LibraryManager* libraryManager, MusicLibr
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::LibraryGeneral);
-    setName(tr("General"));
-    setCategory({tr("Library")});
+    setName(tr("Folders"));
+    setCategory({tr("Media Library")});
     setWidgetCreator([libraryManager, library, settings] {
         return new LibraryGeneralPageWidget(libraryManager, library, settings);
     });

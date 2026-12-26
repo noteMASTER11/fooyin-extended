@@ -417,6 +417,7 @@ QByteArray SettingsDialog::saveState() const
 void SettingsDialog::restoreState(const QByteArray& state)
 {
     if(state.isEmpty()) {
+        m_categoryTree->expandAll();
         return;
     }
 
@@ -456,7 +457,7 @@ void SettingsDialog::reject()
 
 QSize SettingsDialog::sizeHint() const
 {
-    return Utils::proportionateSize(this, 0.4, 0.55);
+    return Utils::proportionateSize(this, 0.78, 0.82).boundedTo(QSize{1080, 720});
 }
 
 bool SettingsDialog::apply()

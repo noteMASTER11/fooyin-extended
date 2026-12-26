@@ -46,7 +46,7 @@ TagPolicy tagPolicy()
                                           Id3v2WriteVersion::V3, Id3v2WriteVersion::V4);
 
     const auto mp3TagWritingScheme
-        = enumSetting(settings, Settings::Core::Internal::Mp3TagWritingScheme, Mp3TagWritingScheme::Id3v2AndId3v1,
+        = enumSetting(settings, Settings::Core::Internal::Mp3TagWritingScheme, Mp3TagWritingScheme::Id3v2,
                       Mp3TagWritingScheme::Id3v2AndId3v1, Mp3TagWritingScheme::Ape);
 
     return {

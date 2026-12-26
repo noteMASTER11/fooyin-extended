@@ -29,6 +29,16 @@ std::vector<FileOpPreset> getPresets()
     std::vector<FileOpPreset> presets;
 
     const FySettings settings;
+    if(!settings.contains(SavedPresets)) {
+        using namespace Qt::StringLiterals;
+        return {
+            {Operation::Rename, u"Track title"_s, {}, u"[$num(%track%,2) ]%title%"_s},
+            {Operation::Rename, u"Underscores to spaces"_s, {}, u"$replace(%filename%,_, )"_s},
+            {Operation::Rename, u"Artist - title"_s, {}, u"%artist% - %title%"_s},
+            {Operation::Rename, u"Track artist - title"_s, {}, u"[$num(%track%,2) ]%artist% - %title%"_s},
+            {Operation::Rename, u"Spaces to underscores"_s, {}, u"$replace(%filename%, ,_)"_s},
+        };
+    }
     auto byteArray = settings.value(SavedPresets).toByteArray();
 
     if(!byteArray.isEmpty()) {

@@ -136,7 +136,8 @@ RunServicesPageWidget::RunServicesPageWidget(SettingsManager* settings)
                 tr("<p>The Flatpak sandbox cannot directly launch applications installed on the host. "
                    "To allow fooyin to launch host applications, add <code>org.freedesktop.Flatpak</code> to fooyin’s "
                    "Session Bus ‘talk’ permissions in Flatseal, or run:</p>"
-                   "<pre>flatpak override --user --talk-name=org.freedesktop.Flatpak org.fooyin.fooyin</pre>"
+                   "<pre>flatpak override --user --talk-name=org.freedesktop.Flatpak "
+                   "io.github.notemaster11.fooyin_extended</pre>"
                    "<p>Then prefix each service command with <code>flatpak-spawn --host</code>. For example:</p>"
                    "<pre>flatpak-spawn --host spek \\\"%filepath%\\\"</pre>"
                    "<p>This permission allows fooyin to run arbitrary commands outside the sandbox. Only enable "
@@ -323,8 +324,8 @@ RunServicesPage::RunServicesPage(SettingsManager* settings, QObject* parent)
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::RunServices);
-    setName(QObject::tr("Run Services"));
-    setCategory({tr("Integrations"), tr("Run Services")});
+    setName(tr("Run Services"));
+    setCategory({tr("Integrations")});
     setWidgetCreator([settings] { return new RunServicesPageWidget{settings}; });
 }
 } // namespace Fooyin::RunServices

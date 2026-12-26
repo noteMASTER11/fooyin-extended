@@ -55,7 +55,8 @@ QString copyright()
            "<br/>"
            "You should have received a copy of the GNU General Public License along with this program. If "
            "not, see "
-           "%3"_s.arg("fooyin"_L1, R"(<a href="https://github.com/fooyin/fooyin">GitHub</a>.)"_L1,
+           "%3"_s.arg("fooyin Extended"_L1,
+                      R"(<a href="https://github.com/noteMASTER11/fooyin-extended">GitHub</a>.)"_L1,
                       R"(<a href="http://www.gnu.org/licenses">http://www.gnu.org/licenses</a>.)"_L1);
 }
 
@@ -70,7 +71,7 @@ QString description()
     return u"<h3>%1</h3>"
            "Version: %2<br/>"
            "%3<br/>"
-           "<br/>"_s.arg("fooyin"_L1, QCoreApplication::applicationVersion(), qtVersion());
+           "<br/>"_s.arg("fooyin Extended"_L1, QCoreApplication::applicationVersion(), qtVersion());
 }
 } // namespace
 
@@ -79,7 +80,7 @@ AboutDialog::AboutDialog(QWidget* parent)
     : QDialog{parent}
     , m_icon{new QLabel(this)}
 {
-    setWindowTitle(tr("About fooyin"));
+    setWindowTitle(tr("About fooyin Extended"));
     auto* layout = new QGridLayout(this);
     layout->setSizeConstraint(QLayout::SetFixedSize);
 

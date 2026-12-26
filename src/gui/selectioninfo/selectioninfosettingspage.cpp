@@ -126,7 +126,7 @@ SelectionInfoSettingsPage::SelectionInfoSettingsPage(SelectionInfoFieldRegistry*
 {
     setId(Constants::Page::InterfaceSelectionInfo);
     setName(tr("Selection Info"));
-    setCategory({tr("Interface"), tr("Selection Info")});
+    setCategory({tr("Display")});
     setRelativePosition(SettingsPageRelativePosition::After, Constants::Page::InterfaceTrackDisplay);
     setWidgetCreator([registry] { return new SelectionInfoSettingsPageWidget(registry); });
 }

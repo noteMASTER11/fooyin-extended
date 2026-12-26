@@ -96,12 +96,11 @@ SearchPageWidget::SearchPageWidget(SettingsManager* settings)
     auto* searchGroup       = new QGroupBox(tr("Search"), this);
     auto* searchGroupLayout = new QGridLayout(searchGroup);
 
-    m_autosearchDelay->setRange(0, 3);
+    m_autosearchDelay->setRange(0, 9);
     m_autosearchDelay->setPageStep(1);
-    m_autosearchDelay->addSpecialValue(0, tr("Very fast"));
-    m_autosearchDelay->addSpecialValue(1, tr("Fast"));
-    m_autosearchDelay->addSpecialValue(2, tr("Medium"));
-    m_autosearchDelay->addSpecialValue(3, tr("Slow"));
+    for(int step = 0; step <= 9; ++step) {
+        m_autosearchDelay->addSpecialValue(step, tr("%1 ms").arg((step + 1) * 30));
+    }
 
     m_searchMode->addItem(tr("Match beginnings of words"), 0);
     m_searchMode->addItem(tr("Match anywhere"), 1);
@@ -265,8 +264,8 @@ SearchPage::SearchPage(SettingsManager* settings, QObject* parent)
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::LibrarySearching);
-    setName(tr("General"));
-    setCategory({tr("Library"), tr("Searching")});
+    setName(tr("Search"));
+    setCategory({tr("Media Library")});
     setWidgetCreator([settings] { return new SearchPageWidget(settings); });
 }
 } // namespace Fooyin

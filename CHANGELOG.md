@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5] - 2026-12-26
+
+- Add Cockpit, Cockpit Ice and Cockpit Turquoise layouts with seven audio displays.
+- Integrate visualisation preferences, Album List scripts and native playback and conversion presets.
+- Build Linux packages for the Extended fork. See the [release notes](docs/releases/v0.5.md).
+
+# Upstream fooyin history
+
 ## Unreleased
 
 ### New Features

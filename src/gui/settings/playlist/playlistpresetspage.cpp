@@ -746,7 +746,7 @@ PlaylistPresetsPage::PlaylistPresetsPage(PlaylistController* controller, Editabl
 {
     setId(Constants::Page::PlaylistPresets);
     setName(tr("Presets"));
-    setCategory({tr("Playlist"), tr("Presets")});
+    setCategory({tr("Playlist")});
     setWidgetCreator([controller, editableLayout, settings, createPreview = std::move(createPreview)] {
         return new PlaylistPresetsPageWidget(controller, editableLayout, settings, createPreview);
     });

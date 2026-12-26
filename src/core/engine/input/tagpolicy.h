@@ -32,7 +32,7 @@ struct FYCORE_EXPORT TagPolicy
     PlaycountTagPolicy playcount;
     bool splitId3v23SemicolonSeparatedTags{false};
     Id3v2WriteVersion id3v2WriteVersion{Id3v2WriteVersion::V4};
-    Mp3TagWritingScheme mp3TagWritingScheme{Mp3TagWritingScheme::Id3v2AndId3v1};
+    Mp3TagWritingScheme mp3TagWritingScheme{Mp3TagWritingScheme::Id3v2};
 };
 
 [[nodiscard]] FYCORE_EXPORT TagPolicy tagPolicy();

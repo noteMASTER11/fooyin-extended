@@ -1,7 +1,7 @@
-# Keep this manifest in sync with https://github.com/flathub/org.fooyin.fooyin
+# Keep this manifest in sync with https://github.com/flathub/io.github.notemaster11.fooyin_extended
 # The fooyin source is intentionally a local directory so CI builds the commit instead of the pinned release
 
-app-id: org.fooyin.fooyin
+app-id: io.github.notemaster11.fooyin_extended
 runtime: org.kde.Platform
 runtime-version: '6.11'
 sdk: org.kde.Sdk
@@ -132,7 +132,7 @@ modules:
     build-commands:
       - install -Dm755 fooyin-wrapper /app/bin/fooyin-wrapper
       - desktop-file-edit --set-key=Exec --set-value='/app/bin/fooyin-wrapper %F'
-        /app/share/applications/org.fooyin.fooyin.desktop
+        /app/share/applications/io.github.notemaster11.fooyin_extended.desktop
     sources:
       - type: file
         path: fooyin-wrapper

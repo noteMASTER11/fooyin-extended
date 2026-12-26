@@ -448,8 +448,8 @@ FadingPage::FadingPage(SettingsManager* settings, QObject* parent)
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::Fading);
-    setName(tr("General"));
-    setCategory({tr("Playback"), tr("Fading")});
+    setName(tr("Fading"));
+    setCategory({tr("Playback")});
     setWidgetCreator([settings] { return new FadingPageWidget(settings); });
 }
 } // namespace Fooyin

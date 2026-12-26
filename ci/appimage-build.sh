@@ -44,12 +44,12 @@ VERSION="$(sed -nE 's/^[[:space:]]*VERSION[[:space:]]+([^[:space:])]+).*/\1/p' "
 VERSION="${FOOYIN_APPIMAGE_VERSION:-$VERSION${FOOYIN_VERSION_SUFFIX:-}}"
 ARCH="$APPIMAGE_ARCH"
 OUTPATH="$OUTPUT_DIR"
-OUTNAME="fooyin-$VERSION-$ARCH.AppImage"
-DESKTOP=/usr/share/applications/org.fooyin.fooyin.desktop
-ICON=/usr/share/icons/hicolor/256x256/apps/org.fooyin.fooyin.png
-UPDATE_REPOSITORY="${GITHUB_REPOSITORY:-fooyin/fooyin}"
+OUTNAME="fooyin-extended-$VERSION-$ARCH.AppImage"
+DESKTOP=/usr/share/applications/io.github.notemaster11.fooyin_extended.desktop
+ICON=/usr/share/icons/hicolor/256x256/apps/io.github.notemaster11.fooyin_extended.png
+UPDATE_REPOSITORY="${GITHUB_REPOSITORY:-noteMASTER11/fooyin-extended}"
 UPDATE_CHANNEL="${FOOYIN_APPIMAGE_UPDATE_CHANNEL:-latest}"
-UPINFO="gh-releases-zsync|${UPDATE_REPOSITORY%/*}|${UPDATE_REPOSITORY#*/}|$UPDATE_CHANNEL|fooyin-*-$ARCH.AppImage.zsync"
+UPINFO="gh-releases-zsync|${UPDATE_REPOSITORY%/*}|${UPDATE_REPOSITORY#*/}|$UPDATE_CHANNEL|fooyin-extended-*-$ARCH.AppImage.zsync"
 
 export APPDIR ARCH OUTPATH OUTNAME VERSION DESKTOP ICON UPINFO
 export DEPLOY_PIPEWIRE=1
@@ -57,6 +57,9 @@ export QT_QPA_PLATFORM=offscreen
 
 "$QUICK_SHARUN" /usr/bin/fooyin /usr/lib/fooyin/plugins
 "$QUICK_SHARUN" --make-appimage
+RUN="$OUTPUT_DIR/fooyin-extended-$VERSION-$ARCH.run"
+"$SCRIPT_DIR/package-run.sh" "$APPDIR" "$RUN"
+"$RUN" --version
 (
     cd "$BUILD_DIR"
     "$QUICK_SHARUN" --test "$OUTPUT_DIR/$OUTNAME"

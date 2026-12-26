@@ -151,8 +151,8 @@ TagEditorFieldsPage::TagEditorFieldsPage(TagEditorFieldRegistry* registry, Setti
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::TagEditorFields);
-    setName(tr("Fields"));
-    setCategory({tr("Tagging"), tr("Tag Editor")});
+    setName(tr("Tag Editor"));
+    setCategory({tr("Tagging")});
     setRelativePosition(SettingsPageRelativePosition::After, ::Fooyin::Constants::Page::PlaylistGeneral);
     setWidgetCreator([registry, settings] { return new TagEditorFieldsPageWidget(registry, settings); });
 }

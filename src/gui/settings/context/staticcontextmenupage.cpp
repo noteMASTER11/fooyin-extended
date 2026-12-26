@@ -43,7 +43,7 @@ StaticContextMenuPage::StaticContextMenuPage(SettingsManager* settings, StaticCo
 {
     setId(descriptor.pageId);
     setName(translate(descriptor.pageName));
-    setCategory({tr("Interface"), tr("Context Menu")});
+    setCategory({tr("Display"), tr("Context Menu")});
     setSelector(SettingsPageSelector::List);
 
     const QString description = translate(descriptor.description);

@@ -40,15 +40,19 @@
 using namespace Qt::StringLiterals;
 
 namespace Fooyin {
-class LibraryTreeGroupEditorWidget : public QWidget
+class LibraryTreeGroupEditorWidget : public SettingsPageWidget
 {
     Q_OBJECT
 
 public:
-    explicit LibraryTreeGroupEditorWidget(LibraryTreeGroupRegistry* groupsRegistry, QWidget* parent = nullptr);
+    explicit LibraryTreeGroupEditorWidget(LibraryTreeGroupRegistry* groupsRegistry);
 
-    void apply();
-    void reset();
+    void load() override
+    {
+        populate();
+    }
+    void apply() override;
+    void reset() override;
 
 private:
     void populate(const LibraryTreeGrouping& selected = {}, int row = 0);
@@ -66,9 +70,8 @@ private:
     ScriptTextEdit* m_sort;
 };
 
-LibraryTreeGroupEditorWidget::LibraryTreeGroupEditorWidget(LibraryTreeGroupRegistry* groupsRegistry, QWidget* parent)
-    : QWidget{parent}
-    , m_groupsRegistry{groupsRegistry}
+LibraryTreeGroupEditorWidget::LibraryTreeGroupEditorWidget(LibraryTreeGroupRegistry* groupsRegistry)
+    : m_groupsRegistry{groupsRegistry}
     , m_groupList{new ExtendableTableView(this)}
     , m_model{new LibraryTreeGroupModel(m_groupsRegistry, this)}
     , m_details{new QWidget(this)}
@@ -159,8 +162,15 @@ LibraryTreeGroupEditorWidget::LibraryTreeGroupEditorWidget(LibraryTreeGroupRegis
         m_name->setFocus();
         m_name->selectAll();
     });
+}
 
-    populate();
+AlbumListPage::AlbumListPage(LibraryTreeGroupRegistry* groups, SettingsDialogController* controller, QObject* parent)
+    : SettingsPage{controller, parent}
+{
+    setId("Fooyin.Page.Library.AlbumList");
+    setName(tr("Album List"));
+    setCategory({tr("Media Library")});
+    setWidgetCreator([groups] { return new LibraryTreeGroupEditorWidget(groups); });
 }
 
 void LibraryTreeGroupEditorWidget::apply()
@@ -254,7 +264,8 @@ LibraryTreeGroupEditorDialog::LibraryTreeGroupEditorDialog(LibraryTreeGroupRegis
     setWindowTitle(tr("Manage Library Tree Groupings"));
     resize(1000, 760);
 
-    auto* editor = new LibraryTreeGroupEditorWidget(groupsRegistry, this);
+    auto* editor = new LibraryTreeGroupEditorWidget(groupsRegistry);
+    editor->load();
 
     auto* buttons
         = new QDialogButtonBox(QDialogButtonBox::StandardButton::Ok | QDialogButtonBox::StandardButton::Apply

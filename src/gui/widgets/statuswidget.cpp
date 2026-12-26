@@ -608,7 +608,7 @@ QString StatusWidget::layoutName() const
 
 QString StatusWidget::defaultPlayingScript()
 {
-    return u"[%codec% | ][%bitrate% kbps | ][%samplerate% Hz | ][%channels% | ]%playback_time%[ / %duration%]"_s;
+    return u"[%codec% | ][%bitrate% kbps | ][%bitdepth% bit | ][%samplerate% Hz | ][%channels% | ]%playback_time%[ / %duration%]"_s;
 }
 
 QString StatusWidget::defaultSelectionScript()

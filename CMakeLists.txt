@@ -13,9 +13,9 @@ endif()
 
 project(
     fooyin
-    VERSION 0.16.2
+    VERSION 0.5
     DESCRIPTION "A customisable music player"
-    HOMEPAGE_URL "https://www.fooyin.org"
+    HOMEPAGE_URL "https://github.com/noteMASTER11/fooyin-extended"
     LANGUAGES CXX
 )
 
@@ -344,8 +344,8 @@ get_property(FOOYIN_MIMETYPES GLOBAL PROPERTY MIMETYPES)
 list(REMOVE_DUPLICATES FOOYIN_MIMETYPES)
 
 configure_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/dist/linux/org.fooyin.fooyin.desktop.in"
-    "${CMAKE_BINARY_DIR}/dist/linux/org.fooyin.fooyin.desktop"
+    "${CMAKE_CURRENT_SOURCE_DIR}/dist/linux/io.github.notemaster11.fooyin_extended.desktop.in"
+    "${CMAKE_BINARY_DIR}/dist/linux/io.github.notemaster11.fooyin_extended.desktop"
     @ONLY
 )
 
@@ -446,7 +446,7 @@ if(WIN32)
 endif()
 
 if(APPLE)
-    configure_file(dist/macos/org.fooyin.fooyin.plist.in Info.plist @ONLY)
+    configure_file(dist/macos/io.github.notemaster11.fooyin_extended.plist.in Info.plist @ONLY)
     include(FooyinMacDmg)
     fooyin_prepare_macos_dmg_assets()
     include(FooyinMacIcon)

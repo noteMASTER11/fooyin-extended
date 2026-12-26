@@ -962,7 +962,7 @@ GuiLayoutPage::GuiLayoutPage(LayoutProvider* layoutProvider, EditableLayout* edi
 {
     setId(Constants::Page::InterfaceLayout);
     setName(tr("Layout"));
-    setCategory({tr("Interface"), tr("Layout")});
+    setCategory({tr("Display")});
     setWidgetCreator([layoutProvider, editableLayout, settings, widgetProvider] {
         return new GuiLayoutPageWidget(layoutProvider, editableLayout, widgetProvider, settings);
     });

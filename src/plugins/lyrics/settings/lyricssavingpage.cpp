@@ -307,7 +307,7 @@ LyricsSavingPage::LyricsSavingPage(SettingsManager* settings, QObject* parent)
 {
     setId(Constants::Page::LyricsSaving);
     setName(tr("Saving"));
-    setCategory({tr("Lyrics"), tr("Saving")});
+    setCategory({tr("Lyrics")});
     setRelativePosition(SettingsPageRelativePosition::After, ::Fooyin::Constants::Page::PlaylistGeneral);
     setWidgetCreator([settings] { return new LyricsSavingPageWidget(settings); });
 }

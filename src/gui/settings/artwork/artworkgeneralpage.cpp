@@ -276,7 +276,7 @@ ArtworkGeneralPage::ArtworkGeneralPage(SettingsManager* settings, CoverRepositor
 {
     setId(Constants::Page::ArtworkGeneral);
     setName(tr("General"));
-    setCategory({tr("Interface"), tr("Artwork")});
+    setCategory({tr("Display"), tr("Artwork")});
     setWidgetCreator([settings, coverRepository] { return new ArtworkPageWidget(settings, coverRepository); });
 }
 } // namespace Fooyin

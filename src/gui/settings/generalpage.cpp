@@ -197,10 +197,15 @@ void GeneralPageWidget::reset()
 
 void GeneralPageWidget::loadLanguage()
 {
+    m_language->clear();
     m_languageMap.clear();
 
     const QDir translationDir{Core::translationsPath()};
-    const QStringList translations = translationDir.entryList({u"*.qm"_s});
+    QStringList translations = translationDir.entryList({u"*.qm"_s});
+    // The source language is available even in a build without translation files.
+    if(!translations.contains(u"fooyin_en_GB.qm"_s)) {
+        translations.append(u"fooyin_en_GB.qm"_s);
+    }
     static const QRegularExpression translationExpr{uR"(^fooyin_(?!en\.qm$)(.*)\.qm$)"_s};
 
     for(const QString& translation : translations) {

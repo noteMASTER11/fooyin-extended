@@ -260,8 +260,8 @@ PlaybackQueuePage::PlaybackQueuePage(SettingsManager* settings, QObject* parent)
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::PlaybackQueue);
-    setName(tr("General"));
-    setCategory({tr("Playback"), tr("Queue")});
+    setName(tr("Queue"));
+    setCategory({tr("Playback")});
     setWidgetCreator([settings] { return new PlaybackQueuePageWidget(settings); });
 }
 } // namespace Fooyin

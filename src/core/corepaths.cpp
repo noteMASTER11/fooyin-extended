@@ -85,9 +85,10 @@ QString userPluginsPath()
 #else
     if(Utils::isFlatpak()) {
         return Utils::createPath(Utils::File::cleanPath(
-            u"%1/.var/app/org.fooyin.fooyin/.local/lib/fooyin/plugins/"_s.arg(QDir::homePath())));
+            u"%1/.var/app/io.github.notemaster11.fooyin_extended/.local/lib/fooyin-extended/plugins/"_s.arg(
+                QDir::homePath())));
     }
-    return Utils::createPath(Utils::File::cleanPath(u"%1/.local/lib/fooyin/plugins/"_s.arg(QDir::homePath())));
+    return Utils::createPath(Utils::File::cleanPath(u"%1/.local/lib/fooyin-extended/plugins/"_s.arg(QDir::homePath())));
 #endif
 }
 

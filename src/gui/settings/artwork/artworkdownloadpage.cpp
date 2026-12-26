@@ -248,7 +248,7 @@ ArtworkDownloadPage::ArtworkDownloadPage(SettingsManager* settings, QObject* par
 {
     setId(Constants::Page::ArtworkDownload);
     setName(tr("Download"));
-    setCategory({tr("Interface"), tr("Artwork")});
+    setCategory({tr("Display"), tr("Artwork")});
     setWidgetCreator([settings] { return new ArtworkDownloadPageWidget(settings); });
 }
 } // namespace Fooyin

@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           version="$(awk '$1 == "VERSION" { print $2; exit }' CMakeLists.txt)${FOOYIN_VERSION_SUFFIX}"
-          echo "name=fooyin-${version}-${{ matrix.arch }}.flatpak" >> "$GITHUB_OUTPUT"
+          echo "name=fooyin-extended-${version}-${{ matrix.arch }}.flatpak" >> "$GITHUB_OUTPUT"
 
       - name: Set version suffix
         if: inputs.version_suffix != ''
@@ -53,13 +53,13 @@ jobs:
         shell: bash
         run: |
           sed -i "/- -DBUILD_PCH=ON/a\\      - -DFOOYIN_VERSION_SUFFIX=${FOOYIN_VERSION_SUFFIX}" \
-            dist/linux/flatpak/org.fooyin.fooyin.yaml
+            dist/linux/flatpak/io.github.notemaster11.fooyin_extended.yaml
 
       - name: Build Flatpak
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
           bundle: ${{ steps.flatpak-bundle.outputs.name }}
-          manifest-path: dist/linux/flatpak/org.fooyin.fooyin.yaml
+          manifest-path: dist/linux/flatpak/io.github.notemaster11.fooyin_extended.yaml
           cache-key: ${{ steps.flatpak-cache.outputs.key }}
           arch: ${{ matrix.arch }}
           upload-artifact: false
